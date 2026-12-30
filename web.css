@@ -3,11 +3,9 @@ html { overscroll-behavior: none; }
 body { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 header { flex-wrap: nowrap; }
 h1 { white-space: nowrap; }
-header, .lauf, .wahl, #buehne { user-select: none; -webkit-user-select: none; }
 #buehne { aspect-ratio: 1; height: auto; }
 .fuss { display: flex; justify-content: center; gap: 28px; flex: none; padding: 0 16px env(safe-area-inset-bottom); border-top: 1px solid #D5DCE6; background: #fff; font-size: 14px; white-space: nowrap; }
 .fuss a { padding: 9px 6px; color: #33415C; }
-.fuss a:focus-visible { outline: 3px solid #FFBF00; }
 
 #als-app { display: flex; align-items: center; gap: 6px; min-height: 0; margin: 3px 0; padding: 2px 12px 2px 8px; border-radius: 99px; background: #FFD84A; font-size: 14px; }
 #als-app[hidden] { display: none; }
@@ -26,7 +24,7 @@ header, .lauf, .wahl, #buehne { user-select: none; -webkit-user-select: none; }
 /* Sprachstart */
 #mikro-frei, #einrichten { display: none !important; }      /* gehören zum Programm */
 #mikro[aria-busy="true"] { background: #FFF3CC; border-color: #E0A800; box-shadow: 0 5px 0 #E0A800; }
-#piet-meldung.da { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #FFF3CC; user-select: none; }
+#piet-meldung.da { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #FFF3CC; }
 
 /* Tablet hochkant und Handy hochkant: Ente und Start oben, Blöcke darunter. Nichts rutscht aus dem Bild. */
 @media (max-width: 900px) and (orientation: portrait) {
