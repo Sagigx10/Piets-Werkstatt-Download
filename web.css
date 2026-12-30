@@ -9,6 +9,17 @@ header, .lauf, .wahl, #buehne { user-select: none; -webkit-user-select: none; }
 .fuss a { padding: 9px 6px; color: #33415C; }
 .fuss a:focus-visible { outline: 3px solid #FFBF00; }
 
+#als-app { display: flex; align-items: center; gap: 6px; min-height: 0; margin: 3px 0; padding: 2px 12px 2px 8px; border-radius: 99px; background: #FFD84A; font-size: 14px; }
+#als-app[hidden] { display: none; }
+#als-app img { width: 26px; height: 26px; }
+#als-app i { font-style: normal; white-space: pre; }
+#app-fenster { max-width: 560px; }
+#app-fenster ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+#app-fenster li { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; background: #EEF2F8; font-size: 18px; font-weight: 600; line-height: 1.3; }
+#app-fenster li img { width: 46px; height: 46px; flex: none; }
+#app-fenster small { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; }
+#app-fenster p { margin: 14px 0 0; font-size: 15px; line-height: 1.4; }
+
 .eimer { position: absolute; inset: 0 auto 0 0; z-index: 80; display: grid; place-items: center; background: #FDE7E3; border-right: 3px solid #C62828; pointer-events: none; }
 .eimer img { width: 48px; height: 48px; }
 
@@ -88,7 +99,11 @@ header, .lauf, .wahl, #buehne { user-select: none; -webkit-user-select: none; }
   #satz-text { font-size: 14px; }
   #meldung span { min-width: 0; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
   :is(.bilder, .beides) #meldung img { width: 34px; height: 34px; }
-  .fuss { gap: 18px; }
+  .fuss { gap: 10px; }
+  #als-app { padding: 0 10px 0 6px; }
+  #als-app i { display: none; }
+  #app-fenster li { font-size: 16px; padding: 7px 10px; }
+  #app-fenster small, #app-fenster p { font-size: 14px; }
   .fuss a { padding: 7px 4px; }
   :is(.bilder, .beides) .categoryIconBubble { width: 36px !important; height: 36px !important; }
   .scratchCategoryMenuItem, .blocklyToolboxCategory { padding-top: 3px !important; padding-bottom: 3px !important; }
@@ -155,4 +170,10 @@ header, .lauf, .wahl, #buehne { user-select: none; -webkit-user-select: none; }
   .ente-knoepfe { gap: 8px; }
   .ente-knoepfe button { flex: 1; white-space: nowrap; padding: 4px 8px; }
   body .ente-knoepfe button img { width: 32px !important; height: 32px !important; }
+}
+@media (max-width: 360px) {
+  .fuss { gap: 6px; padding-left: 4px; padding-right: 4px; font-size: 13px; }
+  .fuss a { padding-left: 2px; padding-right: 2px; }
+  #als-app { gap: 3px; margin: 1px 0; padding: 0 7px 0 3px; font-size: 12.5px; line-height: 1; }
+  #als-app img { width: 20px; height: 20px; }
 }

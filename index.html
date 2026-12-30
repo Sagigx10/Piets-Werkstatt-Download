@@ -11,8 +11,10 @@
 <meta name="theme-color" content="#1F4E79">
 <link rel="icon" href="symbol-64.png">
 <link rel="apple-touch-icon" href="symbol-180.png">
-<link rel="stylesheet" href="werkstatt.css?v=ba5defabbd">
-<link rel="stylesheet" href="web.css?v=acbddd088d">
+<link rel="manifest" href="app.json" crossorigin="use-credentials">
+<meta name="apple-mobile-web-app-title" content="Piet">
+<link rel="stylesheet" href="werkstatt.css?v=28fe4021e5">
+<link rel="stylesheet" href="web.css?v=0663320609">
 </head>
 <body>
 <header>
@@ -137,6 +139,7 @@
     <button id="spiel-zeigen" class="gross"><span class="reihe"><img data-bild="m_block" alt=""><b>→</b><img data-bild="piet_start" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>So geht das Spiel<small>Blöcke ziehen, Start drücken, zuschauen</small></button>
     <a id="programm-holen" class="gross" target="_blank" rel="noopener"><span class="reihe"><img data-bild="k_speichern" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>Programm für die echte Ente laden<small>Für Erwachsene: Mac oder Windows</small></a>
     <button id="ente-verbinden" class="gross" hidden><span class="reihe"><img data-bild="m_verbindet" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>Echte Ente verbinden<small>Für Erwachsene</small></button>
+    <button id="update" class="gross" hidden><span class="reihe"><img data-bild="k_speichern" alt=""><b>→</b><img data-bild="m_gut" alt=""></span>Update<small id="update-text"></small></button>
   </div>
   <ol id="spiel-schritte" hidden>
     <li><img data-bild="m_block" alt="">Ziehe Blöcke unter „Wenn Start gedrückt“.</li>
@@ -170,6 +173,6 @@
     <button id="ente-fertig" value="fertig" class="gruen"><img data-bild="m_gut" alt=""><span>Fertig</span></button>
   </form>
 </dialog>
-<script src="werkstatt.js?v=552073adfd"></script>
+<script src="werkstatt.js?v=f62e57f48a"></script>
 </body>
 </html>

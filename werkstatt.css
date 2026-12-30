@@ -68,9 +68,10 @@ dialog p { margin: 0 0 16px; }
 #schloss-hinweis { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; }
 #schloss-hinweis img { width: 38px; height: 38px; }
 #anleitung-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
-.gross { display: block; padding: 20px; font-size: 21px; font-weight: 600; color: inherit; text-decoration: none; }
-.gross .reihe { display: flex; justify-content: center; align-items: center; gap: 12px; height: 130px; border-radius: 12px; background: #EEF2F8; margin-bottom: 14px; font-size: 30px; }
-.gross .reihe img { width: 64px; height: 64px; }
+.gross { display: flex; flex-direction: column; justify-content: flex-start; padding: 20px; font-size: 21px; font-weight: 600; color: inherit; text-decoration: none; }
+.gross .reihe { display: flex; justify-content: center; align-items: center; gap: 8px; height: 130px; flex: none; border-radius: 12px; background: #EEF2F8; margin-bottom: 14px; font-size: 30px; }
+.gross .reihe img { width: 56px; height: 56px; }
+.gross[hidden] { display: none; }
 .gross small { display: block; margin-top: 4px; font-size: 17px; font-weight: 400; }
 #spiel-schritte { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 #spiel-schritte li { display: flex; align-items: center; gap: 18px; padding: 10px 16px; border-radius: 14px; background: #EEF2F8; font-size: 20px; }
@@ -150,3 +151,4 @@ body:not(.lesen) :is(.lauf, #piet-feld) i { display: none; }
 .blase { border-color: #7B8797; }
 .blase::before { border-color: #7B8797; }
 #mikro[aria-pressed="true"] + .blase, #mikro[aria-pressed="true"] + .blase::before { border-color: #1E7D3C; }
+#update-text.fehler { color: #8A1C10; font-weight: 600; }
