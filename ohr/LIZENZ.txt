@@ -1,0 +1,11 @@
+Spracherkennung in "Piets Werkstatt"
+
+1. sherpa-onnx 2.0.4 (npm-Paket, Ordner sprache/)
+   Copyright (c) Xiaomi Corporation und die Mitwirkenden von k2-fsa/sherpa-onnx
+   Lizenz: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+   Quelle: https://github.com/k2-fsa/sherpa-onnx
+
+2. Deutsches Sprachmodell "Kroko ASR", Community Model (Ordner sprache/modell/)
+   Von Banafo, https://kroko.ai/ und https://huggingface.co/Banafo/Kroko-ASR
+   Fassung: sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06, unveraendert
+   Lizenz: laut Modellseite CC BY-SA, https://creativecommons.org/licenses/by-sa/4.0/

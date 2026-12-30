@@ -1,0 +1,4 @@
+Bundled license information:
+
+scratch-blocks/dist/main.mjs:
+  /*! For license information please see main.mjs.LICENSE.txt */

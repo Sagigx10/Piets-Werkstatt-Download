@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Piets Werkstatt – Kinder programmieren eine Ente</title>
+<meta name="description" content="Blöcke zusammenstecken, auf Start drücken und die Ente Piet läuft los. Für Kinder, auch wenn sie noch nicht lesen. Ohne Installation und ohne Konto.">
+<meta property="og:title" content="Piets Werkstatt">
+<meta property="og:description" content="Blöcke zusammenstecken, auf Start drücken und die Ente Piet läuft los. Für Kinder, auch wenn sie noch nicht lesen. Ohne Installation und ohne Konto.">
+<meta name="theme-color" content="#1F4E79">
+<link rel="icon" href="symbol-64.png">
+<link rel="apple-touch-icon" href="symbol-180.png">
+<link rel="stylesheet" href="werkstatt.css?v=ba5defabbd">
+<link rel="stylesheet" href="web.css?v=acbddd088d">
+</head>
+<body>
+<header>
+  <h1>Piets Werkstatt</h1>
+  <div class="knoepfe">
+    <button id="neu" title="Neu"><img data-bild="k_neu" alt=""><span>Neu</span></button>
+    <button id="oeffnen" title="Öffnen"><img data-bild="k_oeffnen" alt=""><span>Öffnen</span></button>
+    <button id="speichern" title="Speichern"><img data-bild="k_speichern" alt=""><span>Speichern</span></button>
+  </div>
+  <div class="hilfe">
+    <button id="beispiele" title="Beispiele"><img data-bild="k_beispiele" alt=""><span>Beispiele</span></button>
+    <button id="anleitung" title="Anleitung"><img data-bild="k_anleitung" alt=""><span>Anleitung</span></button>
+  </div>
+  <input id="datei" type="file" hidden>
+</header>
+<main>
+  <div id="leiste">
+    <div class="wahl" role="group" aria-label="Wörter oder Bilder">
+      <button id="bilder" title="Nur Bilder"><img data-bild="k_bild" alt=""><span>Bilder</span></button>
+      <button id="beides" title="Bilder und Wörter"><img data-bild="k_bild" alt=""><img data-bild="k_buch" alt=""><span>Beides</span></button>
+      <button id="lesen" title="Nur Wörter"><img data-bild="k_buch" alt=""><span>Lesen</span></button>
+    </div>
+  </div>
+  <div id="flaeche">
+    <section id="bloecke" aria-label="Blöcke"></section>
+    <div id="schritte" class="rund">
+      <button id="zurueck" title="Rückgängig" aria-label="Rückgängig"><img data-bild="k_zurueck" alt=""></button>
+      <button id="wieder" title="Wiederherstellen" aria-label="Wiederherstellen"><img data-bild="k_wieder" alt=""></button>
+    </div>
+    <div id="sicht" class="rund">
+      <button id="palette" aria-expanded="true"><img data-bild="k_palette_zu" alt=""></button>
+      <button id="gross" title="Größer" aria-label="Größer"><img data-bild="k_gross" alt=""></button>
+      <button id="klein" title="Kleiner" aria-label="Kleiner"><img data-bild="k_klein" alt=""></button>
+      <button id="normal" title="Normale Größe" aria-label="Normale Größe"><img data-bild="k_normal" alt=""></button>
+    </div>
+  </div>
+  <section id="rechts" aria-label="Piet">
+    <div class="lauf">
+      <button id="start" title="Start"><img data-bild="piet_start" alt=""><span><i>▶ </i>Start</span></button>
+      <button id="stopp" title="Stopp" disabled hidden><img data-bild="k_stopp" alt=""><span><i>■ </i>Stopp</span></button>
+      <button id="piet-start" title="Auf der Ente starten" hidden><img data-bild="k_ente" alt=""><span>Echte Ente</span></button>
+      <button id="piet-stopp" title="Ente anhalten" hidden><img data-bild="k_stopp" alt=""><span><i>■ </i>Stopp</span></button>
+    </div>
+    <svg id="buehne" viewBox="0 0 300 300" role="img" aria-label="Piet auf der Spielfläche">
+      <defs>
+        <pattern id="karo" width="50" height="50" patternUnits="userSpaceOnUse">
+          <path d="M50 0H0V50" fill="none" stroke="#B5DDB0" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="300" height="300" fill="#D6F0D2"/>
+      <rect width="300" height="300" fill="url(#karo)"/>
+      <polyline id="spur" fill="none" stroke="#2F7D4F" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="ball" r="5" fill="#fff" stroke="#1E2A3A" stroke-width="2" visibility="hidden"/>
+      <g id="ort">
+        <g id="beine" fill="#F28C1C">
+          <path d="M2 -9l13 -5l-2 6l2 5z"/><path d="M2 9l13 5l-2 -6l2 -5z"/>
+        </g>
+        <g id="koerper" stroke="#B98300" stroke-width="1.2" stroke-linejoin="round">
+          <path d="M-13 0l-12 -5l3 5l-3 5z" fill="#F5C425"/>
+          <ellipse rx="17" ry="13" fill="#FFD84A"/>
+          <path d="M8 -9C0 -17 -12 -14 -15 -6C-8 -6 0 -5 8 -9z" fill="#F5C425"/>
+          <path d="M8 9C0 17 -12 14 -15 6C-8 6 0 5 8 9z" fill="#F5C425"/>
+          <g id="kopf">
+            <path d="M22 -5l11 2q3 3 0 6l-11 2z" fill="#F28C1C" stroke="#B9600B"/>
+            <circle cx="17" r="9.5" fill="#FFD84A"/>
+            <g fill="#1E2A3A" stroke="none"><circle cx="20.5" cy="-5" r="1.9"/><circle cx="20.5" cy="5" r="1.9"/></g>
+          </g>
+        </g>
+      </g>
+      <g id="blase" visibility="hidden">
+        <rect x="-34" y="-17" width="68" height="30" rx="14" fill="#fff" stroke="#33415C" stroke-width="1.5"/>
+        <text text-anchor="middle" y="4.5" font-size="17" font-weight="700" fill="#1E2A3A"></text>
+      </g>
+    </svg>
+    <div id="meldung" role="status"><img alt=""><span></span></div>
+    <button id="kopie" hidden><img data-bild="k_speichern" alt=""><span>Unter anderem Namen speichern</span></button>
+    <figure id="kamera" hidden>
+      <img id="kamerabild" alt="Das sieht die Ente gerade">
+      <figcaption>Das sieht die Ente</figcaption>
+    </figure>
+    <div id="piet-feld" hidden>
+      <div id="piet-meldung" role="status"><img alt=""><span></span></div>
+      <button id="mikro-frei" title="Mikrofon erlauben" hidden><img data-bild="k_mikro" alt=""><img data-bild="m_gut" alt=""><span>Mikrofon erlauben</span></button>
+      <div class="sprich">
+        <button id="mikro" aria-pressed="false" title="Mit der Stimme starten" ><b class="mikro-bild"><img class="an" data-bild="k_mikro" alt=""><img class="aus" data-bild="k_mikro_aus" alt=""><i class="pegel" aria-hidden="true"><b></b><b></b><b></b></i></b><span id="mikro-wort">Mikrofon aus</span></button>
+        <div class="blase"><span id="satz-text"></span>
+          <button id="vorlesen" title="Vorlesen" aria-label="Vorlesen" hidden><svg viewBox="0 0 24 24"><path d="M3 9.5v5h4l5 4.5v-14l-5 4.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+          <button id="stift" title="Name und Satz ändern" aria-label="Name und Satz ändern"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="erwachsene" hidden>
+      <strong>Für Erwachsene, bevor die Ente läuft</strong>
+      <ul id="erwachsene-liste"></ul>
+    </div>
+  </section>
+</main>
+<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a></nav>
+<noscript>Zum Spielen muss JavaScript im Browser eingeschaltet sein.</noscript>
+<script src="betreiber.js"></script>
+<dialog id="neu-frage">
+  <form method="dialog">
+    <p><img data-bild="k_muell" alt="">Neu anfangen? Dein Programm verschwindet, wenn du es nicht gespeichert hast.</p>
+    <button value="nein"><img data-bild="k_zurueck" alt=""><span>Nein, behalten</span></button>
+    <button value="ja" class="rot"><img data-bild="k_neu" alt=""><span>Ja, neu</span></button>
+  </form>
+</dialog>
+<dialog id="beispiele-fenster" class="fenster" aria-labelledby="beispiele-fenster-titel">
+  <form method="dialog">
+    <h2 id="beispiele-fenster-titel"><img data-bild="k_beispiele" alt="">Beispiele</h2>
+    <button class="zu" value="" title="Schließen" aria-label="Schließen"><img data-bild="k_zu" alt=""></button>
+  </form>
+  <div id="karten"></div>
+  <p id="schloss-hinweis"><img data-bild="k_schloss" alt="">Läuft auf dem Bildschirm. Die echte Ente muss diese Bewegung erst lernen.</p>
+</dialog>
+<dialog id="anleitung-fenster" class="fenster" aria-labelledby="anleitung-fenster-titel">
+  <form method="dialog">
+    <h2 id="anleitung-fenster-titel"><img data-bild="k_anleitung" alt="">Anleitung</h2>
+    <button class="zu" value="" title="Schließen" aria-label="Schließen"><img data-bild="k_zu" alt=""></button>
+  </form>
+  <div id="anleitung-wahl">
+    <button id="spiel-zeigen" class="gross"><span class="reihe"><img data-bild="m_block" alt=""><b>→</b><img data-bild="piet_start" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>So geht das Spiel<small>Blöcke ziehen, Start drücken, zuschauen</small></button>
+    <a id="programm-holen" class="gross" target="_blank" rel="noopener"><span class="reihe"><img data-bild="k_speichern" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>Programm für die echte Ente laden<small>Für Erwachsene: Mac oder Windows</small></a>
+    <button id="ente-verbinden" class="gross" hidden><span class="reihe"><img data-bild="m_verbindet" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>Echte Ente verbinden<small>Für Erwachsene</small></button>
+  </div>
+  <ol id="spiel-schritte" hidden>
+    <li><img data-bild="m_block" alt="">Ziehe Blöcke unter „Wenn Start gedrückt“.</li>
+    <li><img data-bild="piet_start" alt="">Drücke auf „Start“. Piet macht alles der Reihe nach.</li>
+    <li><img data-bild="k_muell" alt="">Ein Block ist zu viel? Zieh ihn nach links zurück.</li>
+    <li><img data-bild="k_beispiele" alt="">Keine Idee? Unter „Beispiele“ sind fertige Programme.</li>
+    <li id="spiel-ente" hidden><img data-bild="k_ente" alt="">Ist eine Ente verbunden, wird der Knopf nach dem Üben blau. Damit läuft sie los.</li>
+  </ol>
+</dialog>
+<dialog id="uebung-frage">
+  <form method="dialog">
+    <p><img data-bild="k_oeffnen" alt="">Neue Übung öffnen? Dein Programm hier ist noch nicht gespeichert und verschwindet dann.</p>
+    <button value="nein"><img data-bild="k_zurueck" alt=""><span>Nein, behalten</span></button>
+    <button value="ja" class="gruen"><img data-bild="k_oeffnen" alt=""><span>Ja, öffnen</span></button>
+  </form>
+</dialog>
+<dialog id="name-frage">
+  <form method="dialog">
+    <label>Wie soll dein Programm heißen? <input id="dateiname" maxlength="40" autocomplete="off"></label>
+    <button value="ja" class="gruen"><img data-bild="k_speichern" alt=""><span>Speichern</span></button>
+    <button value="nein"><img data-bild="k_zurueck" alt=""><span>Abbrechen</span></button>
+  </form>
+</dialog>
+<dialog id="ente-frage">
+  <form method="dialog">
+    <label>So heißt die Ente <input id="entenname" maxlength="20" autocomplete="off"></label>
+    <label>Bei diesem Satz läuft sie los <input id="satz" maxlength="40" autocomplete="off"></label>
+    <p id="satz-fehler" role="alert"></p>
+    <p id="satz-hinweis"></p>
+    <button id="einrichten" type="button"><img data-bild="k_ente" alt=""><img data-bild="m_verbindet" alt=""><span>Echte Ente verbinden</span></button>
+    <button id="ente-fertig" value="fertig" class="gruen"><img data-bild="m_gut" alt=""><span>Fertig</span></button>
+  </form>
+</dialog>
+<script src="werkstatt.js?v=552073adfd"></script>
+</body>
+</html>
