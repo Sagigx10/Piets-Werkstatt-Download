@@ -188,7 +188,8 @@ main { background: #fff; }
 body { padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); box-sizing: border-box; }
 body > header { padding-top: calc(env(safe-area-inset-top) + 10px); }
 @media (max-width: 700px), (max-height: 500px) { body > header { padding-top: calc(env(safe-area-inset-top) + 6px); } }
-@media (display-mode: standalone) { body > header { padding-top: calc(env(safe-area-inset-top) + 16px); } }
+/* Als App legt iPadOS unter die Statusleiste einen Schleier, auf dem iPad etwa 36 px hoch. Die Knöpfe beginnen erst darunter. */
+@supports (-webkit-touch-callout: none) { @media (display-mode: standalone) and (min-height: 501px) { body > header { padding-top: calc(env(safe-area-inset-top) + 40px); } } }
 
 /* So schließt du Piet */
 .geste { display: grid; place-items: center; padding: 18px; border-radius: 14px; background: #EEF2F8; }
