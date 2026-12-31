@@ -47,12 +47,41 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 @media (prefers-reduced-motion: reduce) { #dreh-hinweis { animation: none; } }
 #vollbild-an { position: absolute; right: 10px; top: 10px; width: 54px; height: 54px; padding: 8px; border-radius: 13px; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
 #vollbild-an img { display: block; width: 100%; height: 100%; }
-#kasten { display: grid; grid-template-columns: repeat(3, 1fr) minmax(64px, .7fr); gap: 10px; padding-bottom: 4px; }
-#kasten button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 82px; padding: 5px; border: 3px solid #C3CEDC; border-radius: 16px; background: #EEF2F8; box-shadow: 0 4px 0 #C3CEDC; font-size: 15px; line-height: 1.1; touch-action: none; }
-#kasten img { width: 48px; height: 48px; pointer-events: none; }
-#kasten #eimer { background: #fff; border-style: dashed; box-shadow: none; }
-#kasten #eimer.auf { border-color: #C62828; background: #FDE7E3; }
-.bilder #kasten span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#welt-knoepfe { position: absolute; left: 10px; top: 10px; display: grid; gap: 8px; }
+:is(#welt-knoepfe button, #welt-schritte button, #ding-drehen) { width: 54px; height: 54px; padding: 6px; border-radius: 13px; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
+#welt-knoepfe button:disabled { opacity: 1; filter: grayscale(1) opacity(.55); }
+:is(#welt-knoepfe, #welt-schritte, #ding-drehen) img { display: block; width: 100%; height: 100%; }
+/* Im Vollbild sind die beiden Pfeile der Blockfläche nicht zu sehen */
+#welt-schritte { position: absolute; right: 10px; bottom: 10px; display: none; gap: 8px; }
+#vorschau:fullscreen #welt-schritte { display: flex; }
+#vorschau:-webkit-full-screen #welt-schritte { display: flex; }
+#welt-schritte button:disabled { opacity: .55; }
+#ding-drehen { position: absolute; left: 0; top: 0; border: 3px solid #1F5FBF; }
+#nadel { position: absolute; left: 0; top: 0; width: 50px; height: 62px; pointer-events: none; }
+#nadel svg { display: block; width: 100%; height: 100%; }
+#nadel img { position: absolute; left: 9px; top: 6px; width: 32px; height: 32px; }
+#faecher { display: flex; gap: 6px; }
+.fach { flex: 1; height: 50px; min-height: 0; padding: 2px; border: solid #C3CEDC; border-width: 3px 3px 0; border-radius: 13px 13px 0 0; background: #fff; }
+.fach[aria-pressed="true"] { background: #FFD84A; border-color: #E0A800; }
+.fach img { display: block; height: 100%; margin: auto; }
+#regal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 72px; gap: 8px; padding: 8px; border: 3px solid #E0A800; border-radius: 0 0 15px 15px; background: #EEF2F8; }
+#regal button { display: grid; place-items: center; min-height: 0; padding: 3px; border-radius: 12px; background: #fff; box-shadow: 0 3px 0 #C3CEDC; touch-action: none; overflow: hidden; }
+#regal img { max-width: 100%; height: 64px; pointer-events: none; object-fit: contain; }
+#regal #eimer { background: none; border: 3px dashed #C3CEDC; box-shadow: none; }
+#regal #eimer img { height: 46px; }
+#regal #eimer.auf { border-color: #C62828; background: #FDE7E3; }
+:is(#vorschau:fullscreen) #kasten { width: min(100%, 1000px); margin: 0 auto; }
+:is(#vorschau:fullscreen) #regal { grid-template-columns: repeat(8, 1fr); }
+#vorschau:-webkit-full-screen #kasten { width: min(100%, 1000px); margin: 0 auto; }
+#vorschau:-webkit-full-screen #regal { grid-template-columns: repeat(8, 1fr); }
+#welten { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.welt { position: relative; }
+.welt .karte { width: 100%; }
+.welt .karte[aria-pressed="true"] { border-color: #E0A800; box-shadow: 0 4px 0 #E0A800; }
+.welt .karte > img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.welt-neu { position: absolute; right: 12px; top: 12px; width: 50px; height: 50px; padding: 7px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .35); }
+.welt-neu img { display: block; width: 100%; height: 100%; }
+#welt-frage-bild { width: 132px !important; height: 88px !important; border-radius: 10px; object-fit: cover; }
 #zieh-bild { position: fixed; left: 0; top: 0; z-index: 20; width: 72px; height: 72px; pointer-events: none; }
 #vollbild-aus { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; background: #1F4E79; color: #fff; }
 #vollbild-aus img { width: 40px; height: 40px; }
@@ -78,8 +107,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 dialog { border: 0; border-radius: 14px; padding: 22px; max-width: 400px; font-size: 18px; }
 dialog::backdrop { background: rgb(20 35 55 / .45); }
 dialog p { margin: 0 0 16px; }
-:is(#neu-frage, #uebung-frage) form { display: flex; flex-wrap: wrap; gap: 12px; }
-:is(#neu-frage, #uebung-frage) p { width: 100%; margin: 0; }
+:is(#neu-frage, #uebung-frage, #welt-frage) form { display: flex; flex-wrap: wrap; gap: 12px; }
+:is(#neu-frage, #uebung-frage, #welt-frage) p { width: 100%; margin: 0; }
 .rot { background: #C62828; color: #fff; }
 .fenster { width: min(1010px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 20px; padding: 20px 26px 26px; }
 .fenster form { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }

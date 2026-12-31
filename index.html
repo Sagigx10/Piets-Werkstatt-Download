@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="symbol-180.png">
 <link rel="manifest" href="app.json" crossorigin="use-credentials">
 <meta name="apple-mobile-web-app-title" content="Piet">
-<link rel="stylesheet" href="werkstatt.css?v=c8ecda45fb">
-<link rel="stylesheet" href="web.css?v=aaf7cfd4c9">
+<link rel="stylesheet" href="werkstatt.css?v=03d7d20c9f">
+<link rel="stylesheet" href="web.css?v=e25dbe1b98">
 </head>
 <body>
 <header>
@@ -60,7 +60,7 @@
       <button id="piet-stopp" title="Ente anhalten" hidden><img data-bild="k_stopp" alt=""><span><i>■ </i>Stopp</span></button>
     </div>
     <div id="wiese">
-    <svg id="buehne" viewBox="0 0 300 300" role="img" aria-label="Piet auf der Spielfläche">
+    <svg id="buehne" viewBox="0 800 400 400" role="img" aria-label="Piet auf der Spielfläche">
       <defs>
         <pattern id="karo" width="50" height="50" patternUnits="userSpaceOnUse">
           <path d="M50 0H0V50" fill="none" stroke="#B5DDB0" stroke-width="1"/>
@@ -115,12 +115,12 @@
       <feGaussianBlur stdDeviation="1.0"/>
     </filter>
       </defs>
-      <rect width="300" height="300" fill="#D6F0D2"/>
-      <rect width="300" height="300" fill="url(#karo)"/>
+      <rect width="1200" height="1200" fill="#D6F0D2"/>
+      <rect width="1200" height="1200" fill="url(#karo)"/>
       <g id="dinge"></g>
       <polyline id="spur" fill="none" stroke="#2F7D4F" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>
       <circle id="ball" r="5" fill="#fff" stroke="#1E2A3A" stroke-width="2" visibility="hidden"/>
-      <g id="ort" transform="translate(150 165) rotate(-90)">
+      <g id="ort" transform="translate(150 1000) rotate(0) scale(0.34)">
   <g id="schatten">
     <ellipse cx="1.4" cy="4.8" rx="32" ry="23" fill="#17402A" opacity="0.26" filter="url(#eWeich)"/>
     <ellipse cx="-1" cy="2.4" rx="21" ry="13.5" fill="#0E2A1A" opacity="0.2" filter="url(#eEng)"/>
@@ -381,13 +381,21 @@
     <canvas id="raum" role="img" aria-label="Piet auf der Wiese"></canvas>
     <div id="raum-blase" hidden></div>
     <div id="dreh-hinweis" aria-hidden="true" hidden><svg viewBox="0 0 160 84"><path d="M22 24Q80 62 138 24M20 46L20 22L43 26M140 46L140 22L117 26" fill="none" stroke="#1F5FBF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 56V32a6 6 0 0 1 12 0V48l12 3q7 2 6 9l-2 9q-2 9-11 9H82q-6 0-9-5L62 60q-2-5 2-6t8 5z" fill="#fff" stroke="#1E2A3A" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+    <div id="nadel" aria-hidden="true" hidden><svg viewBox="0 0 66 82"><path d="M33 80L20 58A29 29 0 1 1 46 58z" fill="#fff" stroke="#1F5FBF" stroke-width="5"/></svg><img data-bild="k_ente" data-frei alt=""></div>
+    <button id="ding-drehen" title="Ding drehen" aria-label="Ding drehen" hidden><img data-bild="k_drehen" data-frei alt=""></button>
+    <div id="welt-knoepfe">
+      <button id="welt-an" title="Welt aussuchen" aria-label="Welt aussuchen"><img data-bild="k_welt" data-frei alt=""></button>
+      <button id="blick"><img alt=""></button>
+    </div>
+    <div id="welt-schritte">
+      <button id="welt-zurueck" title="Rückgängig" aria-label="Rückgängig"><img data-bild="k_zurueck" data-frei alt=""></button>
+      <button id="welt-wieder" title="Wiederherstellen" aria-label="Wiederherstellen"><img data-bild="k_wieder" data-frei alt=""></button>
+    </div>
     <button id="vollbild-an" title="Vollbild" aria-label="Vollbild"><img data-bild="k_voll" alt=""></button>
     </div>
-    <div id="kasten" role="group" aria-label="Hindernisse">
-      <button id="ding-kiste" title="Kiste hinstellen"><img data-bild="d_kiste" alt=""><span>Kiste</span></button>
-      <button id="ding-baum" title="Baum hinstellen"><img data-bild="d_baum" alt=""><span>Baum</span></button>
-      <button id="ding-ball" title="Ball hinstellen"><img data-bild="d_ball" alt=""><span>Ball</span></button>
-      <button id="eimer" title="Wegwerfen" aria-label="Wegwerfen"><img data-bild="k_muell" alt=""></button>
+    <div id="kasten" role="group" aria-label="Dinge für die Welt">
+      <div id="faecher"></div>
+      <div id="regal"><button id="eimer" title="Wegwerfen" aria-label="Wegwerfen"><img data-bild="k_muell" data-frei alt=""></button></div>
     </div>
     <button id="vollbild-aus" hidden><img data-bild="k_zu" alt="">Vollbild beenden</button>
     </div>
@@ -414,7 +422,7 @@
     </div>
   </section>
 </main>
-<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.7.0</span></nav>
+<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.8.0</span></nav>
 <noscript>Zum Spielen muss JavaScript im Browser eingeschaltet sein.</noscript>
 <script src="betreiber.js"></script>
 <img id="zieh-bild" alt="" hidden>
@@ -432,6 +440,20 @@
   </form>
   <div id="karten"></div>
   <p id="schloss-hinweis"><img data-bild="k_schloss" alt="">Läuft auf dem Bildschirm. Die echte Ente muss diese Bewegung erst lernen.</p>
+</dialog>
+<dialog id="welten-fenster" class="fenster" aria-labelledby="welten-fenster-titel">
+  <form method="dialog">
+    <h2 id="welten-fenster-titel"><img data-bild="k_welt" alt="">Welten</h2>
+    <button class="zu" value="" title="Schließen" aria-label="Schließen"><img data-bild="k_zu" alt=""></button>
+  </form>
+  <div id="welten"></div>
+</dialog>
+<dialog id="welt-frage">
+  <form method="dialog">
+    <p><img id="welt-frage-bild" alt="">Wieder wie am Anfang? Was du hier gebaut hast, verschwindet.</p>
+    <button value="nein"><img data-bild="k_zurueck" alt=""><span>Nein, behalten</span></button>
+    <button value="ja" class="rot"><img data-bild="k_neu" alt=""><span>Ja, neu</span></button>
+  </form>
 </dialog>
 <dialog id="anleitung-fenster" class="fenster" aria-labelledby="anleitung-fenster-titel">
   <form method="dialog">
@@ -476,6 +498,6 @@
     <button id="ente-fertig" value="fertig" class="gruen"><img data-bild="m_gut" alt=""><span>Fertig</span></button>
   </form>
 </dialog>
-<script src="werkstatt.js?v=fa18269708"></script>
+<script src="werkstatt.js?v=edaf2085ef"></script>
 </body>
 </html>
