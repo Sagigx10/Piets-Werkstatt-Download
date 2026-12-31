@@ -42,6 +42,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 .raum:active > #raum { cursor: grabbing; }
 .raum > #buehne * { visibility: hidden !important; }
 #raum-blase { position: absolute; left: 0; top: 0; padding: 4px 14px; border: 3px solid #1E2A3A; border-radius: 18px; background: #fff; font-size: 22px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+#raum-blase img { display: block; width: 72px; height: 54px; object-fit: contain; }
 #dreh-hinweis { position: absolute; left: 50%; bottom: 4px; width: 130px; transform: translateX(-50%); pointer-events: none; animation: wischen 2.4s ease-in-out infinite; }
 @keyframes wischen { 0%, 100% { transform: translateX(calc(-50% - 22px)); } 50% { transform: translateX(calc(-50% + 22px)); } }
 @media (prefers-reduced-motion: reduce) { #dreh-hinweis { animation: none; } }
@@ -74,7 +75,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 :is(#vorschau:fullscreen) #regal { grid-template-columns: repeat(8, 1fr); }
 #vorschau:-webkit-full-screen #kasten { width: min(100%, 1000px); margin: 0 auto; }
 #vorschau:-webkit-full-screen #regal { grid-template-columns: repeat(8, 1fr); }
-#welten { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+#welten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 44%), 1fr)); gap: 18px; }
 .welt { position: relative; }
 .welt .karte { width: 100%; }
 .welt .karte[aria-pressed="true"] { border-color: #E0A800; box-shadow: 0 4px 0 #E0A800; }

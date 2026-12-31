@@ -59,11 +59,11 @@ body .schritte-fenster p { margin: 14px 0 0; font-size: 15px; line-height: 1.4; 
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .klappt #rechts:has(.offen) #piet-feld { display: revert; }
-  .klappt #regal { position: fixed; z-index: 60; right: 240px; top: 60px; width: min(300px, calc(100vw - 310px)); margin: 0; box-shadow: 0 6px 16px rgb(20 35 55 / .35); }
+  .klappt #regal { position: fixed; z-index: 60; right: 240px; top: 104px; width: min(300px, calc(100vw - 310px)); margin: 0; box-shadow: 0 6px 16px rgb(20 35 55 / .35); }
 }
 #vorschau:is(:fullscreen, :-webkit-full-screen) #regal { position: static !important; width: auto !important; }
 .klappt #vorschau:is(:fullscreen, :-webkit-full-screen) #regal { grid-template-columns: repeat(4, 1fr); box-shadow: none; }
-@media (max-height: 500px) and (orientation: landscape) { body #welten { grid-template-columns: repeat(4, 1fr); } #welten .karte { font-size: 15px; } }
+@media (max-height: 500px) and (orientation: landscape) { body #welten { grid-template-columns: repeat(3, 1fr); gap: 10px; } #welten .karte { font-size: 15px; } #welten .karte b { padding: 3px 2px; } #welten .karte > img { height: calc(50dvh - 98px); min-height: 60px; aspect-ratio: auto; } }
 #vorlesen.spricht { border-radius: 10px; background: #FFD84A; }
 #vorlesen.geht-nicht { display: none; }
 /* Schmales Fenster am Rechner: Ente bleibt neben den Blöcken */
@@ -277,3 +277,6 @@ body #verlassen-fenster p b { font-size: 21px; }
 .fuss .fassung { cursor: pointer; }
 #protokoll pre { max-height: 50dvh; overflow: auto; margin: 0 0 12px; padding: 8px; background: #EEF2F8; font-size: 12px; white-space: pre-wrap; }
 #protokoll button { margin-right: 10px; }
+
+/* Bilder der Dinge sind breiter als hoch, in den Karten der Beispiele würden sie sonst gestaucht */
+.karte span img { object-fit: contain; }

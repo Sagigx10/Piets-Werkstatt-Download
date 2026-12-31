@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-bau="61a747fcebcb">
+<html lang="de" data-bau="479a3520ba93">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="symbol-180.png">
 <link rel="manifest" href="app.json" crossorigin="use-credentials">
 <meta name="apple-mobile-web-app-title" content="Piet">
-<link rel="stylesheet" href="werkstatt.css?v=832ec147f1">
-<link rel="stylesheet" href="web.css?v=53dea1b238">
+<link rel="stylesheet" href="werkstatt.css?v=e1fce242b0">
+<link rel="stylesheet" href="web.css?v=a12696f5d1">
 </head>
 <body>
 <header>
@@ -90,8 +90,7 @@
       <feGaussianBlur stdDeviation="1.2"/>
     </filter>
       </defs>
-      <rect width="1200" height="1200" fill="#D6F0D2"/>
-      <rect width="1200" height="1200" fill="url(#karo)"/>
+      <g id="untergrund"></g>
       <g id="dinge"></g>
       <polyline id="spur" fill="none" stroke="#2F7D4F" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>
       <circle id="ball" r="5" fill="#fff" stroke="#1E2A3A" stroke-width="2" visibility="hidden"/>
@@ -134,6 +133,7 @@
                 <circle cx="31.4" cy="-1" r="0.5" fill="#fff"/>
               </g>
               <path d="M27.5 -13.2 C20 -14 8 -13.8 2 -10.4 C-1 -8 -1 8 2 10.4 C8 13.8 20 14 27.5 13.2 Q29.3 0 27.5 -13.2 Z" fill="url(#eHell)" stroke="#6E6A5E" stroke-width="0.7" stroke-linejoin="round"/>
+              <g id="getragen" transform="translate(41 0) scale(2.1)"></g>
               <path d="M8 -5.5 C14 -7 20 -7 25.4 -6.6" stroke="#fff" stroke-width="1.6" opacity="0.8" fill="none" stroke-linecap="round"/>
             </g>
           </g>
@@ -143,6 +143,7 @@
       <g id="blase" visibility="hidden">
         <rect x="-34" y="-17" width="68" height="30" rx="14" fill="#fff" stroke="#33415C" stroke-width="1.5"/>
         <text text-anchor="middle" y="4.5" font-size="17" font-weight="700" fill="#1E2A3A"></text>
+        <image x="-26" y="-16" width="52" height="28" visibility="hidden"/>
       </g>
     </svg>
     <canvas id="raum" role="img" aria-label="Piet auf der Wiese"></canvas>
@@ -189,7 +190,7 @@
     </div>
   </section>
 </main>
-<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.9.4</span></nav>
+<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.9.5</span></nav>
 <noscript>Zum Spielen muss JavaScript im Browser eingeschaltet sein.</noscript>
 <script src="betreiber.js"></script>
 <img id="zieh-bild" alt="" hidden>
@@ -281,6 +282,6 @@
     <button id="ente-fertig" value="fertig" class="gruen"><img data-bild="m_gut" alt=""><span>Fertig</span></button>
   </form>
 </dialog>
-<script src="werkstatt.js?v=4163acf363"></script>
+<script src="werkstatt.js?v=2f3381479c"></script>
 </body>
 </html>
