@@ -54,7 +54,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 :is(#welt-knoepfe, #welt-schritte, #ding-drehen) img { display: block; width: 100%; height: 100%; }
 /* Im Vollbild sind die beiden Pfeile der Blockfläche nicht zu sehen */
 #welt-schritte { position: absolute; right: 10px; bottom: 10px; display: none; gap: 8px; }
-#vorschau:fullscreen #welt-schritte { display: flex; }
+#vorschau:is(:fullscreen, .voll) #welt-schritte { display: flex; }
 #vorschau:-webkit-full-screen #welt-schritte { display: flex; }
 #welt-schritte button:disabled { opacity: .55; }
 #ding-drehen { position: absolute; left: 0; top: 0; border: 3px solid #1F5FBF; }
@@ -71,8 +71,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 #regal #eimer { background: none; border: 3px dashed #C3CEDC; box-shadow: none; }
 #regal #eimer img { height: 46px; }
 #regal #eimer.auf { border-color: #C62828; background: #FDE7E3; }
-:is(#vorschau:fullscreen) #kasten { width: min(100%, 1000px); margin: 0 auto; }
-:is(#vorschau:fullscreen) #regal { grid-template-columns: repeat(8, 1fr); }
+:is(#vorschau:is(:fullscreen, .voll)) #kasten { width: min(100%, 1000px); margin: 0 auto; }
+:is(#vorschau:is(:fullscreen, .voll)) #regal { grid-template-columns: repeat(8, 1fr); }
 #vorschau:-webkit-full-screen #kasten { width: min(100%, 1000px); margin: 0 auto; }
 #vorschau:-webkit-full-screen #regal { grid-template-columns: repeat(8, 1fr); }
 #welten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 44%), 1fr)); gap: 18px; }
@@ -82,13 +82,16 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 .welt .karte > img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .welt-neu { position: absolute; right: 12px; top: 12px; width: 50px; height: 50px; padding: 7px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .35); }
 .welt-neu img { display: block; width: 100%; height: 100%; }
+.welt-stern { position: absolute; left: 8px; top: 8px; width: 56px; height: 56px; pointer-events: none; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)); animation: stern 1.2s ease-in-out infinite alternate; }
+@keyframes stern { from { transform: rotate(-8deg); } to { transform: rotate(10deg) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .welt-stern { animation: none; } }
 #welt-frage-bild { width: 132px !important; height: 88px !important; border-radius: 10px; object-fit: cover; }
 #zieh-bild { position: fixed; left: 0; top: 0; z-index: 20; width: 72px; height: 72px; pointer-events: none; }
 #vollbild-aus { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; background: #1F4E79; color: #fff; }
 #vollbild-aus img { width: 40px; height: 40px; }
-#vorschau:fullscreen { display: flex; flex-direction: column; background: #fff; padding: 16px; gap: 14px; }
+#vorschau:is(:fullscreen, .voll) { display: flex; flex-direction: column; background: #fff; padding: 16px; gap: 14px; }
 #vorschau:-webkit-full-screen { display: flex; flex-direction: column; background: #fff; padding: 16px; gap: 14px; }
-#vorschau:fullscreen #wiese { flex: 1 1 auto; min-height: 0; max-height: none; aspect-ratio: auto; }
+#vorschau:is(:fullscreen, .voll) #wiese { flex: 1 1 auto; min-height: 0; max-height: none; aspect-ratio: auto; }
 #vorschau:-webkit-full-screen #wiese { aspect-ratio: auto; flex: 1 1 auto; min-height: 0; max-height: none; }
 #meldung { margin: 0; padding: 10px 14px; border-radius: 10px; background: #EEF2F8; font-weight: 600; min-height: 46px; }
 #meldung:not(.fehler, .gut) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }   /* nur für Vorleseprogramme */
@@ -123,7 +126,7 @@ dialog p { margin: 0 0 16px; }
 :is(.karte, .gross):hover { border-color: #3478CF; }
 .karte { position: relative; padding: 0; overflow: hidden; font-size: 19px; }
 .karte span { height: 156px; display: grid; place-items: center; }
-.karte span img { width: 132px; height: 132px; }
+.karte span img { width: 132px; height: 132px; object-fit: contain; }
 .karte b { display: block; padding: 12px 4px; }
 .karte .schloss { position: absolute; right: 8px; top: 8px; width: 38px; height: 38px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); border-radius: 9px; }
 #schloss-hinweis { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; }

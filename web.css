@@ -61,8 +61,8 @@ body .schritte-fenster p { margin: 14px 0 0; font-size: 15px; line-height: 1.4; 
   .klappt #rechts:has(.offen) #piet-feld { display: revert; }
   .klappt #regal { position: fixed; z-index: 60; right: 240px; top: 104px; width: min(300px, calc(100vw - 310px)); margin: 0; box-shadow: 0 6px 16px rgb(20 35 55 / .35); }
 }
-#vorschau:is(:fullscreen, :-webkit-full-screen) #regal { position: static !important; width: auto !important; }
-.klappt #vorschau:is(:fullscreen, :-webkit-full-screen) #regal { grid-template-columns: repeat(4, 1fr); box-shadow: none; }
+#vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #regal { position: static !important; width: auto !important; }
+.klappt #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #regal { grid-template-columns: repeat(4, 1fr); box-shadow: none; }
 @media (max-height: 500px) and (orientation: landscape) { body #welten { grid-template-columns: repeat(3, 1fr); gap: 10px; } #welten .karte { font-size: 15px; } #welten .karte b { padding: 3px 2px; } #welten .karte > img { height: calc(50dvh - 98px); min-height: 60px; aspect-ratio: auto; } }
 #vorlesen.spricht { border-radius: 10px; background: #FFD84A; }
 #vorlesen.geht-nicht { display: none; }
@@ -247,16 +247,16 @@ body #verlassen-fenster p b { font-size: 21px; }
 #spiel-verlassen img { flex: none; }
 
 /* Vollbild der Vorschau (vollbild.js): am Handy quer die Knöpfe neben der Wiese statt darüber */
-#vorschau:is(:fullscreen, :-webkit-full-screen) #wiese { width: 100%; height: auto; min-height: 0; }
+#vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #wiese { width: 100%; height: auto; min-height: 0; }
 @media (max-height: 500px) and (orientation: landscape) {
-  #vorschau:is(:fullscreen, :-webkit-full-screen) { display: grid; grid-template: 'wiese lauf' minmax(0, 1fr) 'wiese kasten' auto 'wiese aus' auto / minmax(0, 1fr) 200px; gap: 10px; }
-  #vorschau:is(:fullscreen, :-webkit-full-screen) #wiese { grid-area: wiese; height: 100%; }
-  #vorschau:is(:fullscreen, :-webkit-full-screen) .lauf { grid-area: lauf; }
-  #vorschau:is(:fullscreen, :-webkit-full-screen) #kasten { grid-area: kasten; }
-  #vorschau:is(:fullscreen, :-webkit-full-screen) #faecher { flex-direction: row; height: 42px; }
-  #vorschau:is(:fullscreen, :-webkit-full-screen) #regal { grid-auto-rows: 44px; gap: 4px; padding: 4px; }
-  #vorschau:is(:fullscreen, :-webkit-full-screen) #regal img { height: 38px; }
-  #vorschau:is(:fullscreen, :-webkit-full-screen) #vollbild-aus { grid-area: aus; font-size: 17px; }
+  #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) { display: grid; grid-template: 'wiese lauf' minmax(0, 1fr) 'wiese kasten' auto 'wiese aus' auto / minmax(0, 1fr) 200px; gap: 10px; }
+  #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #wiese { grid-area: wiese; height: 100%; }
+  #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) .lauf { grid-area: lauf; }
+  #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #kasten { grid-area: kasten; }
+  #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #faecher { flex-direction: row; height: 42px; }
+  #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #regal { grid-auto-rows: 44px; gap: 4px; padding: 4px; }
+  #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #regal img { height: 38px; }
+  #vorschau:is(:is(:fullscreen, .voll), :-webkit-full-screen) #vollbild-aus { grid-area: aus; font-size: 17px; }
 }
 /* Handy quer: Die drei Bilder der Rückfrage passen in die schmale Sprechblase */
 @media (max-height: 500px) and (orientation: landscape) {
@@ -280,3 +280,9 @@ body #verlassen-fenster p b { font-size: 21px; }
 
 /* Bilder der Dinge sind breiter als hoch, in den Karten der Beispiele würden sie sonst gestaucht */
 .karte span img { object-fit: contain; }
+
+/* Vollbild ohne die Funktion des Geräts (vollflaeche.js): Abstand zu Statusleiste, Kamera und runden Ecken */
+.vollflaeche #rechts { position: relative; z-index: 90000; overflow: visible !important; }
+.vollflaeche #zieh-bild { z-index: 90001; }
+#vorschau.voll { --oben: env(safe-area-inset-top); position: fixed; inset: 0; z-index: 1000; box-sizing: border-box; padding: calc(var(--oben) + 12px) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: linear-gradient(#1F4E79 0 0) top / 100% var(--oben) no-repeat, #fff; }
+@supports (-webkit-touch-callout: none) { @media (display-mode: standalone) and (min-height: 501px) { #vorschau.voll { --oben: calc(env(safe-area-inset-top) + 36px); } } }
