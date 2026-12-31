@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="symbol-180.png">
 <link rel="manifest" href="app.json" crossorigin="use-credentials">
 <meta name="apple-mobile-web-app-title" content="Piet">
-<link rel="stylesheet" href="werkstatt.css?v=f2011fc9db">
-<link rel="stylesheet" href="web.css?v=b448cf9d6c">
+<link rel="stylesheet" href="werkstatt.css?v=c8ecda45fb">
+<link rel="stylesheet" href="web.css?v=aaf7cfd4c9">
 </head>
 <body>
 <header>
@@ -59,6 +59,7 @@
       <button id="piet-start" title="Auf der Ente starten" hidden><img data-bild="k_ente" alt=""><span>Echte Ente</span></button>
       <button id="piet-stopp" title="Ente anhalten" hidden><img data-bild="k_stopp" alt=""><span><i>■ </i>Stopp</span></button>
     </div>
+    <div id="wiese">
     <svg id="buehne" viewBox="0 0 300 300" role="img" aria-label="Piet auf der Spielfläche">
       <defs>
         <pattern id="karo" width="50" height="50" patternUnits="userSpaceOnUse">
@@ -116,6 +117,7 @@
       </defs>
       <rect width="300" height="300" fill="#D6F0D2"/>
       <rect width="300" height="300" fill="url(#karo)"/>
+      <g id="dinge"></g>
       <polyline id="spur" fill="none" stroke="#2F7D4F" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>
       <circle id="ball" r="5" fill="#fff" stroke="#1E2A3A" stroke-width="2" visibility="hidden"/>
       <g id="ort" transform="translate(150 165) rotate(-90)">
@@ -376,6 +378,17 @@
         <text text-anchor="middle" y="4.5" font-size="17" font-weight="700" fill="#1E2A3A"></text>
       </g>
     </svg>
+    <canvas id="raum" role="img" aria-label="Piet auf der Wiese"></canvas>
+    <div id="raum-blase" hidden></div>
+    <div id="dreh-hinweis" aria-hidden="true" hidden><svg viewBox="0 0 160 84"><path d="M22 24Q80 62 138 24M20 46L20 22L43 26M140 46L140 22L117 26" fill="none" stroke="#1F5FBF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 56V32a6 6 0 0 1 12 0V48l12 3q7 2 6 9l-2 9q-2 9-11 9H82q-6 0-9-5L62 60q-2-5 2-6t8 5z" fill="#fff" stroke="#1E2A3A" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+    <button id="vollbild-an" title="Vollbild" aria-label="Vollbild"><img data-bild="k_voll" alt=""></button>
+    </div>
+    <div id="kasten" role="group" aria-label="Hindernisse">
+      <button id="ding-kiste" title="Kiste hinstellen"><img data-bild="d_kiste" alt=""><span>Kiste</span></button>
+      <button id="ding-baum" title="Baum hinstellen"><img data-bild="d_baum" alt=""><span>Baum</span></button>
+      <button id="ding-ball" title="Ball hinstellen"><img data-bild="d_ball" alt=""><span>Ball</span></button>
+      <button id="eimer" title="Wegwerfen" aria-label="Wegwerfen"><img data-bild="k_muell" alt=""></button>
+    </div>
     <button id="vollbild-aus" hidden><img data-bild="k_zu" alt="">Vollbild beenden</button>
     </div>
     <div id="meldung" role="status"><img alt=""><span></span></div>
@@ -401,9 +414,10 @@
     </div>
   </section>
 </main>
-<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.6.6</span></nav>
+<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.7.0</span></nav>
 <noscript>Zum Spielen muss JavaScript im Browser eingeschaltet sein.</noscript>
 <script src="betreiber.js"></script>
+<img id="zieh-bild" alt="" hidden>
 <dialog id="neu-frage">
   <form method="dialog">
     <p><img data-bild="k_muell" alt="">Neu anfangen? Dein Programm verschwindet, wenn du es nicht gespeichert hast.</p>
@@ -462,6 +476,6 @@
     <button id="ente-fertig" value="fertig" class="gruen"><img data-bild="m_gut" alt=""><span>Fertig</span></button>
   </form>
 </dialog>
-<script src="werkstatt.js?v=6f4611d2fe"></script>
+<script src="werkstatt.js?v=fa18269708"></script>
 </body>
 </html>

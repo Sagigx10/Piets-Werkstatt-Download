@@ -35,13 +35,31 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 #stopp { background: #C62828; }
 /* Außerhalb des Vollbilds ohne eigene Fläche, sonst bliebe der Startknopf beim Rollen nicht oben stehen. */
 #vorschau { display: contents; }
-#buehne { width: 100%; max-height: 52vh; border-radius: 14px; border: 2px solid #A9CFA3; cursor: pointer; touch-action: manipulation; }
+#wiese { position: relative; width: 100%; aspect-ratio: 1; max-height: 46vh; border-radius: 14px; border: 2px solid #A9CFA3; overflow: hidden; background: #D6F0D2; touch-action: none; }
+#wiese > :is(#buehne, #raum) { position: absolute; inset: 0; width: 100%; height: 100%; }
+#raum, .raum > #buehne { visibility: hidden; }        /* genau eine Ansicht: 3D (raum) oder gezeichnet von oben */
+.raum > #raum { visibility: visible; cursor: grab; }
+.raum:active > #raum { cursor: grabbing; }
+.raum > #buehne * { visibility: hidden !important; }
+#raum-blase { position: absolute; left: 0; top: 0; padding: 4px 14px; border: 3px solid #1E2A3A; border-radius: 18px; background: #fff; font-size: 22px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+#dreh-hinweis { position: absolute; left: 50%; bottom: 4px; width: 130px; transform: translateX(-50%); pointer-events: none; animation: wischen 2.4s ease-in-out infinite; }
+@keyframes wischen { 0%, 100% { transform: translateX(calc(-50% - 22px)); } 50% { transform: translateX(calc(-50% + 22px)); } }
+@media (prefers-reduced-motion: reduce) { #dreh-hinweis { animation: none; } }
+#vollbild-an { position: absolute; right: 10px; top: 10px; width: 54px; height: 54px; padding: 8px; border-radius: 13px; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
+#vollbild-an img { display: block; width: 100%; height: 100%; }
+#kasten { display: grid; grid-template-columns: repeat(3, 1fr) minmax(64px, .7fr); gap: 10px; padding-bottom: 4px; }
+#kasten button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 82px; padding: 5px; border: 3px solid #C3CEDC; border-radius: 16px; background: #EEF2F8; box-shadow: 0 4px 0 #C3CEDC; font-size: 15px; line-height: 1.1; touch-action: none; }
+#kasten img { width: 48px; height: 48px; pointer-events: none; }
+#kasten #eimer { background: #fff; border-style: dashed; box-shadow: none; }
+#kasten #eimer.auf { border-color: #C62828; background: #FDE7E3; }
+.bilder #kasten span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#zieh-bild { position: fixed; left: 0; top: 0; z-index: 20; width: 72px; height: 72px; pointer-events: none; }
 #vollbild-aus { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; background: #1F4E79; color: #fff; }
 #vollbild-aus img { width: 40px; height: 40px; }
 #vorschau:fullscreen { display: flex; flex-direction: column; background: #fff; padding: 16px; gap: 14px; }
 #vorschau:-webkit-full-screen { display: flex; flex-direction: column; background: #fff; padding: 16px; gap: 14px; }
-#vorschau:fullscreen #buehne { flex: 1 1 auto; min-height: 0; max-height: none; }
-#vorschau:-webkit-full-screen #buehne { flex: 1 1 auto; min-height: 0; max-height: none; }
+#vorschau:fullscreen #wiese { flex: 1 1 auto; min-height: 0; max-height: none; aspect-ratio: auto; }
+#vorschau:-webkit-full-screen #wiese { aspect-ratio: auto; flex: 1 1 auto; min-height: 0; max-height: none; }
 #meldung { margin: 0; padding: 10px 14px; border-radius: 10px; background: #EEF2F8; font-weight: 600; min-height: 46px; }
 #meldung:not(.fehler, .gut) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }   /* nur für Vorleseprogramme */
 #kopie { align-self: flex-start; display: flex; align-items: center; gap: 10px; font-size: 16px; }
