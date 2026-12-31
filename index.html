@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <title>Piets Werkstatt – Kinder programmieren eine Ente</title>
 <meta name="description" content="Blöcke zusammenstecken, auf Start drücken und die Ente Piet läuft los. Für Kinder, auch wenn sie noch nicht lesen. Ohne Installation und ohne Konto.">
@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="symbol-180.png">
 <link rel="manifest" href="app.json" crossorigin="use-credentials">
 <meta name="apple-mobile-web-app-title" content="Piet">
-<link rel="stylesheet" href="werkstatt.css?v=2a6fd9acd9">
-<link rel="stylesheet" href="web.css?v=d332a07284">
+<link rel="stylesheet" href="werkstatt.css?v=f2011fc9db">
+<link rel="stylesheet" href="web.css?v=b448cf9d6c">
 </head>
 <body>
 <header>
@@ -52,6 +52,7 @@
     </div>
   </div>
   <section id="rechts" aria-label="Piet">
+    <div id="vorschau">
     <div class="lauf">
       <button id="start" title="Start"><img data-bild="piet_start" alt=""><span><i>▶ </i>Start</span></button>
       <button id="stopp" title="Stopp" disabled hidden><img data-bild="k_stopp" alt=""><span><i>■ </i>Stopp</span></button>
@@ -63,32 +64,320 @@
         <pattern id="karo" width="50" height="50" patternUnits="userSpaceOnUse">
           <path d="M50 0H0V50" fill="none" stroke="#B5DDB0" stroke-width="1"/>
         </pattern>
+  <radialGradient id="eKoerper" cx="0.42" cy="0.30" r="0.82">
+      <stop offset="0" stop-color="#FFF5BC"/>
+      <stop offset="0.36" stop-color="#FFD844"/>
+      <stop offset="0.72" stop-color="#F1B01C"/>
+      <stop offset="1" stop-color="#BE820B"/>
+    </radialGradient>
+    <linearGradient id="eFluegel" x1="0.15" y1="0.05" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#EFBE2E"/>
+      <stop offset="0.45" stop-color="#D2910F"/>
+      <stop offset="1" stop-color="#9C6407"/>
+    </linearGradient>
+    <linearGradient id="eFeder" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#C8890D"/>
+      <stop offset="0.42" stop-color="#EFBC2C"/>
+      <stop offset="0.8" stop-color="#CE8F10"/>
+      <stop offset="1" stop-color="#8F5C06"/>
+    </linearGradient>
+    <linearGradient id="eSchwanz" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EDB728"/>
+      <stop offset="1" stop-color="#B0720A"/>
+    </linearGradient>
+    <radialGradient id="eKopf" cx="0.36" cy="0.28" r="0.84">
+      <stop offset="0" stop-color="#FFFBDA"/>
+      <stop offset="0.42" stop-color="#FFDC50"/>
+      <stop offset="0.82" stop-color="#E9A313"/>
+      <stop offset="1" stop-color="#C8860B"/>
+    </radialGradient>
+    <linearGradient id="eSchnabel" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#FFBE4A"/>
+      <stop offset="0.5" stop-color="#F5921E"/>
+      <stop offset="1" stop-color="#D0630A"/>
+    </linearGradient>
+    <radialGradient id="eFuss" cx="0.35" cy="0.28" r="0.88">
+      <stop offset="0" stop-color="#FFB446"/>
+      <stop offset="0.55" stop-color="#F08A1A"/>
+      <stop offset="1" stop-color="#BC5E09"/>
+    </radialGradient>
+    <filter id="eWeich" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.4"/>
+    </filter>
+    <filter id="eEng" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="eFluegelschatten" x="-25%" y="-25%" width="160%" height="160%">
+      <feDropShadow dx="0.5" dy="1" stdDeviation="0.9" flood-color="#6B4303" flood-opacity="0.38"/>
+    </filter>
+    <filter id="eGlanz" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.0"/>
+    </filter>
       </defs>
       <rect width="300" height="300" fill="#D6F0D2"/>
       <rect width="300" height="300" fill="url(#karo)"/>
       <polyline id="spur" fill="none" stroke="#2F7D4F" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>
       <circle id="ball" r="5" fill="#fff" stroke="#1E2A3A" stroke-width="2" visibility="hidden"/>
-      <g id="ort">
-        <g id="beine" fill="#F28C1C">
-          <path d="M2 -9l13 -5l-2 6l2 5z"/><path d="M2 9l13 5l-2 -6l2 -5z"/>
+      <g id="ort" transform="translate(150 165) rotate(-90)">
+  <g id="schatten">
+    <ellipse cx="1.4" cy="4.8" rx="32" ry="23" fill="#17402A" opacity="0.26" filter="url(#eWeich)"/>
+    <ellipse cx="-1" cy="2.4" rx="21" ry="13.5" fill="#0E2A1A" opacity="0.2" filter="url(#eEng)"/>
+  </g>
+  <g id="haltung" transform="rotate(0.00) translate(0.00 0.00)">
+    <g id="beine">
+
+  <g id="fuss-unten" data-seite="1" transform="translate(0.00 0.00) scale(1 1)">
+    <ellipse cx="5.4" cy="14.2" rx="3.6" ry="3" fill="#D9760F" opacity="0.85"/>
+    <path d="M2.2 13.8 L-2.6 22.4 L-0.8 26.2 L3.2 21.4 L5.6 27.4 L8 30.4 L9.6 22.6 L14 24.4 L16.6 27.2 L8.8 14.2 Z"
+          fill="url(#eFuss)" stroke="#96470A" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M4.8 15.6 L3.2 21.4 M6.2 15.8 L8 27.4 M7.4 16.2 L12.8 24.4" stroke="#96470A" stroke-width="0.55" opacity="0.55" fill="none"/>
+    <path d="M0.8 17.6 L-1.4 21.6 M7.6 18 L13.4 23.4" stroke="#FFDCA4" stroke-width="0.8" opacity="0.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g id="fuss-oben" data-seite="-1" transform="translate(0.00 0.00) scale(1 -1)">
+    <ellipse cx="5.4" cy="14.2" rx="3.6" ry="3" fill="#D9760F" opacity="0.85"/>
+    <path d="M2.2 13.8 L-2.6 22.4 L-0.8 26.2 L3.2 21.4 L5.6 27.4 L8 30.4 L9.6 22.6 L14 24.4 L16.6 27.2 L8.8 14.2 Z"
+          fill="url(#eFuss)" stroke="#96470A" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M4.8 15.6 L3.2 21.4 M6.2 15.8 L8 27.4 M7.4 16.2 L12.8 24.4" stroke="#96470A" stroke-width="0.55" opacity="0.55" fill="none"/>
+    <path d="M0.8 17.6 L-1.4 21.6 M7.6 18 L13.4 23.4" stroke="#FFDCA4" stroke-width="0.8" opacity="0.5" fill="none" stroke-linecap="round"/>
+  </g>
+    </g>
+    <g id="koerper">
+
+  <g>
+    <path d="M-24 -5.6 C-30 -8.2 -36 -8 -39.4 -5.6 C-36.4 -3.2 -30 -2.2 -24 -2.6 Z"
+          fill="url(#eSchwanz)" stroke="#A9760A" stroke-width="0.6" stroke-opacity="0.7" stroke-linejoin="round"/>
+    <path d="M-24 5.6 C-30 8.2 -36 8 -39.4 5.6 C-36.4 3.2 -30 2.2 -24 2.6 Z"
+          fill="url(#eSchwanz)" stroke="#A9760A" stroke-width="0.6" stroke-opacity="0.7" stroke-linejoin="round"/>
+    <path d="M-24 -3 C-31 -3.8 -37.6 -2.8 -41.6 -0.2 C-37.6 2.4 -31 3.8 -24 3 Z"
+          fill="url(#eFeder)" stroke="#A9760A" stroke-width="0.6" stroke-opacity="0.7" stroke-linejoin="round"/>
+    <path d="M-26 -1.7 L-38.6 -0.4 M-26 1.7 L-38.6 0.4 M-26 -4.2 L-35.6 -4.8 M-26 4.2 L-35.6 4.8"
+          stroke="#8A5E08" stroke-width="0.35" opacity="0.4" fill="none"/>
+  </g>
+      <path d="M26 0 C26 -8.6 15 -16.4 1 -16.8 C-13 -17.1 -24.6 -13.4 -30 -6.6 C-31.6 -4 -31.6 4 -30 6.6 C-24.6 13.4 -13 17.1 1 16.8 C15 16.4 26 8.6 26 0 Z"
+            fill="url(#eKoerper)" stroke="#C2860C" stroke-width="0.5" stroke-opacity="0.45"/>
+      <path d="M18 11.6 C6 15.6 -10 15.8 -22 9.8 C-12 13.4 2 13.6 14 9.6 Z" fill="#A86E08" opacity="0.3"/>
+
+  <path d="M15.6 -6.6 q2.6 2 5.2 0 M16.2 6.6 q2.6 -2 5.2 0"
+        stroke="#B97E0B" stroke-width="0.45" opacity="0.3" fill="none" stroke-linecap="round"/>
+
+  <g transform="scale(1 1)" filter="url(#eFluegelschatten)">
+
+  <g transform="translate(-9 -12.6) rotate(175)">
+    <path d="M0 0 C 4.4 -3.6 16.3 -3.2 22 0 C 16.3 3.2 4.4 3.6 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 19.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M12.1 -2.6 C 17.2 -1.8 19.8 -0.9 21.3 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(-4.4 -12) rotate(180)">
+    <path d="M0 0 C 4.8 -3.9 17.8 -3.5 24 0 C 17.8 3.5 4.8 3.9 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 21.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M13.2 -2.8 C 18.7 -1.9 21.6 -0.9 23.3 -0.2"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(0.4 -10.8) rotate(185)">
+    <path d="M0 0 C 4.6 -4 17.0 -3.6 23 0 C 17.0 3.6 4.6 4 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 20.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M12.7 -2.9 C 17.9 -2.0 20.7 -1.0 22.3 -0.2"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(4.8 -9.4) rotate(190)">
+    <path d="M0 0 C 4.2 -3.7 15.5 -3.3 21 0 C 15.5 3.3 4.2 3.7 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 18.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M11.6 -2.7 C 16.4 -1.9 18.9 -0.9 20.4 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(9 -7.6) rotate(195)">
+    <path d="M0 0 C 3.5 -3.2 12.9 -2.9 17.5 0 C 12.9 2.9 3.5 3.2 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 15.3 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M9.6 -2.3 C 13.7 -1.6 15.8 -0.8 17.0 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(-1 -13.4) rotate(179)">
+    <path d="M0 0 C 2.2 -3.4 8.1 -3.1 11 0 C 8.1 3.1 2.2 3.4 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 8.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M6.1 -2.4 C 8.6 -1.7 9.9 -0.8 10.7 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(3.4 -12.2) rotate(184)">
+    <path d="M0 0 C 2.3 -3.4 8.5 -3.1 11.5 0 C 8.5 3.1 2.3 3.4 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 9.3 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M6.3 -2.4 C 9.0 -1.7 10.3 -0.8 11.2 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(7.8 -10.4) rotate(189)">
+    <path d="M0 0 C 2.2 -3.3 8.1 -3.0 11 0 C 8.1 3.0 2.2 3.3 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 8.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M6.1 -2.4 C 8.6 -1.6 9.9 -0.8 10.7 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(11 -8.4) rotate(195)">
+    <path d="M0 0 C 1.8 -3 6.7 -2.7 9 0 C 6.7 2.7 1.8 3 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 6.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M5.0 -2.2 C 7.0 -1.5 8.1 -0.7 8.7 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+    <path d="M12 -5.8 C9.4 -10.4 4.4 -13.6 -2 -15.8" stroke="#FFF2AE" stroke-width="1" opacity="0.6" fill="none" stroke-linecap="round"/>
+    <path d="M12.4 -6.6 C10 -11 5 -14 0 -15.8" stroke="#8F5C06" stroke-width="0.5" opacity="0.35" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g transform="scale(1 -1)" filter="url(#eFluegelschatten)">
+
+  <g transform="translate(-9 -12.6) rotate(175)">
+    <path d="M0 0 C 4.4 -3.6 16.3 -3.2 22 0 C 16.3 3.2 4.4 3.6 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 19.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M12.1 -2.6 C 17.2 -1.8 19.8 -0.9 21.3 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(-4.4 -12) rotate(180)">
+    <path d="M0 0 C 4.8 -3.9 17.8 -3.5 24 0 C 17.8 3.5 4.8 3.9 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 21.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M13.2 -2.8 C 18.7 -1.9 21.6 -0.9 23.3 -0.2"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(0.4 -10.8) rotate(185)">
+    <path d="M0 0 C 4.6 -4 17.0 -3.6 23 0 C 17.0 3.6 4.6 4 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 20.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M12.7 -2.9 C 17.9 -2.0 20.7 -1.0 22.3 -0.2"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(4.8 -9.4) rotate(190)">
+    <path d="M0 0 C 4.2 -3.7 15.5 -3.3 21 0 C 15.5 3.3 4.2 3.7 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 18.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M11.6 -2.7 C 16.4 -1.9 18.9 -0.9 20.4 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(9 -7.6) rotate(195)">
+    <path d="M0 0 C 3.5 -3.2 12.9 -2.9 17.5 0 C 12.9 2.9 3.5 3.2 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 15.3 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M9.6 -2.3 C 13.7 -1.6 15.8 -0.8 17.0 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(-1 -13.4) rotate(179)">
+    <path d="M0 0 C 2.2 -3.4 8.1 -3.1 11 0 C 8.1 3.1 2.2 3.4 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 8.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M6.1 -2.4 C 8.6 -1.7 9.9 -0.8 10.7 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(3.4 -12.2) rotate(184)">
+    <path d="M0 0 C 2.3 -3.4 8.5 -3.1 11.5 0 C 8.5 3.1 2.3 3.4 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 9.3 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M6.3 -2.4 C 9.0 -1.7 10.3 -0.8 11.2 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(7.8 -10.4) rotate(189)">
+    <path d="M0 0 C 2.2 -3.3 8.1 -3.0 11 0 C 8.1 3.0 2.2 3.3 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 8.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M6.1 -2.4 C 8.6 -1.6 9.9 -0.8 10.7 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+
+  <g transform="translate(11 -8.4) rotate(195)">
+    <path d="M0 0 C 1.8 -3 6.7 -2.7 9 0 C 6.7 2.7 1.8 3 0 0 Z"
+          fill="url(#eFeder)" stroke="#7E5205" stroke-width="0.65" stroke-opacity="0.85" stroke-linejoin="round"/>
+    <path d="M1.2 0 L 6.8 0" stroke="#8A5E08" stroke-width="0.5" opacity="0.45" fill="none"/>
+    <path d="M5.0 -2.2 C 7.0 -1.5 8.1 -0.7 8.7 -0.1"
+          stroke="#FFF3B4" stroke-width="0.5" opacity="0.5" fill="none"/>
+  </g>
+    <path d="M12 -5.8 C9.4 -10.4 4.4 -13.6 -2 -15.8" stroke="#FFF2AE" stroke-width="1" opacity="0.6" fill="none" stroke-linecap="round"/>
+    <path d="M12.4 -6.6 C10 -11 5 -14 0 -15.8" stroke="#8F5C06" stroke-width="0.5" opacity="0.35" fill="none" stroke-linecap="round"/>
+  </g>
+      <!-- Glanzlicht auf dem Rücken -->
+      <ellipse cx="-2" cy="-3" rx="13" ry="5" fill="#FFF9D6" opacity="0.36" filter="url(#eEng)" transform="rotate(-8 -2 -3)"/>
+      <ellipse cx="-5" cy="-4.6" rx="6" ry="2" fill="#FFFFFF" opacity="0.3" transform="rotate(-10 -5 -4.6)"/>
+      <!-- Hals und Kopf: #kopf bewegt die Steuerung, #kopf-neigung die Ruhe-Animation -->
+      <g id="kopf">
+        <g id="kopf-neigung" transform="rotate(0.00 21 0)">
+          <ellipse cx="21" cy="0" rx="9.4" ry="9" fill="url(#eKoerper)"/>
+          <path d="M15 -6 C19 -8.2 24 -8 27 -6.2 M15 6 C19 8.2 24 8 27 6.2"
+                stroke="#C6880C" stroke-width="0.5" opacity="0.38" fill="none"/>
+          <circle cx="29.4" cy="0" r="12.4" fill="url(#eKopf)" stroke="#D99B15" stroke-width="0.5" stroke-opacity="0.5"/>
+          <path d="M20.4 -7.4 C17.6 -4.6 17.6 4.6 20.4 7.4" stroke="#C6880C" stroke-width="0.5" opacity="0.45" fill="none"/>
+          <path d="M23 -9 C24.8 -9.8 26.6 -10 28.4 -9.6 M23 9 C24.8 9.8 26.6 10 28.4 9.6"
+                stroke="#C6880C" stroke-width="0.45" opacity="0.4" fill="none" stroke-linecap="round"/>
+          <!-- Ohrfleck -->
+          <ellipse cx="23.6" cy="-8.6" rx="1.5" ry="0.9" fill="#C6880C" opacity="0.35"/>
+          <ellipse cx="23.6" cy="8.6" rx="1.5" ry="0.9" fill="#C6880C" opacity="0.35"/>
+          <!-- Glanzlicht auf dem Kopf -->
+          <ellipse cx="26" cy="-5.2" rx="5.8" ry="3.6" fill="#FFFCE6" opacity="0.52" filter="url(#eGlanz)" transform="rotate(-24 26 -5.2)"/>
+          <ellipse cx="25.4" cy="-5.6" rx="2.2" ry="1.2" fill="#FFFFFF" opacity="0.75" transform="rotate(-24 25.4 -5.6)"/>
+          <!-- Schnabel von oben -->
+          <path d="M37.6 -5.8 C44 -6.4 50.6 -6 54.4 -3.8 C56.6 -2.4 56.6 2.4 54.4 3.8 C50.6 6 44 6.4 37.6 5.8 Q34.8 0 37.6 -5.8 Z"
+                fill="url(#eSchnabel)" stroke="#A04F08" stroke-width="0.75" stroke-linejoin="round"/>
+          <path d="M38.6 0 C44.6 0.4 50.6 0.3 55 0.1" stroke="#8F4A06" stroke-width="0.5" opacity="0.55" fill="none"/>
+          <ellipse cx="41.6" cy="-2.6" rx="1" ry="0.55" fill="#8F4A06" opacity="0.65"/>
+          <ellipse cx="41.6" cy="2.6" rx="1" ry="0.55" fill="#8F4A06" opacity="0.65"/>
+          <path d="M40 -4.2 C45.6 -4.4 50.6 -3.4 53.8 -1.8" stroke="#FFE8B6" stroke-width="1" opacity="0.75" fill="none" stroke-linecap="round"/>
+          <path d="M53.2 -1.6 C55.6 -1 55.6 1 53.2 1.6" fill="#FFD27A" opacity="0.45"/>
+          <path d="M37.8 4.2 C44.4 4.8 50.6 4.4 54.2 2.6" stroke="#B95F0A" stroke-width="0.5" opacity="0.4" fill="none"/>
+
+  <path id="lid-oben" d="M27.5 -7.4 Q29.7 -5.9 31.9 -7.4" stroke="#3A2E14" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0"/>
+  <g id="auge-oben" data-y="-7.4" transform="translate(29.6 -7.4) scale(1 1.000) translate(-29.6 7.4)" opacity="1">
+    <ellipse cx="29.6" cy="-7.4" rx="2.2" ry="2.6" fill="#2B2113"/>
+    <ellipse cx="29.6" cy="-7.4" rx="2.2" ry="2.6" fill="none" stroke="#4A3E1E" stroke-width="0.6" opacity="0.6"/>
+    <ellipse cx="29.7" cy="-7.4" rx="1.5" ry="1.8" fill="#8C5A12" opacity="0.75"/>
+    <ellipse cx="29.8" cy="-7.2" rx="0.95" ry="1.15" fill="#0B0F15"/>
+    <circle cx="28.9" cy="-8.4" r="0.75" fill="#FFFFFF" opacity="0.95"/>
+    <circle cx="30.5" cy="-6.5" r="0.38" fill="#FFFFFF" opacity="0.4"/>
+  </g>
+  <path d="M27 -10.8 C29.6 -12 32 -10.600000000000001 32.6 -8.6" stroke="#BE880F" stroke-width="0.5" opacity="0.55" fill="none"/>
+  <path d="M27 -4.2 C29.4 -3 31.6 -4.2 32.4 -6" stroke="#BE880F" stroke-width="0.45" opacity="0.4" fill="none"/>
+
+  <path id="lid-unten" d="M27.5 7.4 Q29.7 8.9 31.9 7.4" stroke="#3A2E14" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0"/>
+  <g id="auge-unten" data-y="7.4" transform="translate(29.6 7.4) scale(1 1.000) translate(-29.6 -7.4)" opacity="1">
+    <ellipse cx="29.6" cy="7.4" rx="2.2" ry="2.6" fill="#2B2113"/>
+    <ellipse cx="29.6" cy="7.4" rx="2.2" ry="2.6" fill="none" stroke="#4A3E1E" stroke-width="0.6" opacity="0.6"/>
+    <ellipse cx="29.7" cy="7.4" rx="1.5" ry="1.8" fill="#8C5A12" opacity="0.75"/>
+    <ellipse cx="29.8" cy="7.6000000000000005" rx="0.95" ry="1.15" fill="#0B0F15"/>
+    <circle cx="28.9" cy="6.4" r="0.75" fill="#FFFFFF" opacity="0.95"/>
+    <circle cx="30.5" cy="8.3" r="0.38" fill="#FFFFFF" opacity="0.4"/>
+  </g>
+  <path d="M27 4 C29.6 2.8000000000000007 32 4.2 32.6 6.2" stroke="#BE880F" stroke-width="0.5" opacity="0.55" fill="none"/>
+  <path d="M27 10.600000000000001 C29.4 11.8 31.6 10.600000000000001 32.4 8.8" stroke="#BE880F" stroke-width="0.45" opacity="0.4" fill="none"/>
         </g>
-        <g id="koerper" stroke="#B98300" stroke-width="1.2" stroke-linejoin="round">
-          <path d="M-13 0l-12 -5l3 5l-3 5z" fill="#F5C425"/>
-          <ellipse rx="17" ry="13" fill="#FFD84A"/>
-          <path d="M8 -9C0 -17 -12 -14 -15 -6C-8 -6 0 -5 8 -9z" fill="#F5C425"/>
-          <path d="M8 9C0 17 -12 14 -15 6C-8 6 0 5 8 9z" fill="#F5C425"/>
-          <g id="kopf">
-            <path d="M22 -5l11 2q3 3 0 6l-11 2z" fill="#F28C1C" stroke="#B9600B"/>
-            <circle cx="17" r="9.5" fill="#FFD84A"/>
-            <g fill="#1E2A3A" stroke="none"><circle cx="20.5" cy="-5" r="1.9"/><circle cx="20.5" cy="5" r="1.9"/></g>
-          </g>
-        </g>
+      </g>
+    </g>
+  </g>
       </g>
       <g id="blase" visibility="hidden">
         <rect x="-34" y="-17" width="68" height="30" rx="14" fill="#fff" stroke="#33415C" stroke-width="1.5"/>
         <text text-anchor="middle" y="4.5" font-size="17" font-weight="700" fill="#1E2A3A"></text>
       </g>
     </svg>
+    <button id="vollbild-aus" hidden><img data-bild="k_zu" alt="">Vollbild beenden</button>
+    </div>
     <div id="meldung" role="status"><img alt=""><span></span></div>
     <button id="kopie" hidden><img data-bild="k_speichern" alt=""><span>Unter anderem Namen speichern</span></button>
     <figure id="kamera" hidden>
@@ -112,7 +401,7 @@
     </div>
   </section>
 </main>
-<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.6.5</span></nav>
+<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.6.6</span></nav>
 <noscript>Zum Spielen muss JavaScript im Browser eingeschaltet sein.</noscript>
 <script src="betreiber.js"></script>
 <dialog id="neu-frage">
@@ -139,7 +428,7 @@
     <button id="spiel-zeigen" class="gross"><span class="reihe"><img data-bild="m_block" alt=""><b>→</b><img data-bild="piet_start" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>So geht das Spiel<small>Blöcke ziehen, Start drücken, zuschauen</small></button>
     <a id="programm-holen" class="gross" target="_blank" rel="noopener"><span class="reihe"><img data-bild="k_speichern" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>Programm für die echte Ente laden<small>Für Erwachsene: Mac oder Windows</small></a>
     <button id="ente-verbinden" class="gross" hidden><span class="reihe"><img data-bild="m_verbindet" alt=""><b>→</b><img data-bild="k_ente" alt=""></span>Echte Ente verbinden<small>Für Erwachsene</small></button>
-    <button id="update" class="gross" hidden><span class="reihe"><img data-bild="k_speichern" alt=""><b>→</b><img data-bild="m_gut" alt=""></span>Update<small id="update-text"></small></button>
+    <div id="update" class="gross" hidden><span class="reihe"><img data-bild="k_speichern" alt=""><b>→</b><img data-bild="m_gut" alt=""></span>Update<small id="update-text" role="status"></small><button id="update-link" type="button">Nach Updates suchen</button></div>
   </div>
   <ol id="spiel-schritte" hidden>
     <li><img data-bild="m_block" alt="">Ziehe Blöcke unter „Wenn Start gedrückt“.</li>
@@ -173,6 +462,6 @@
     <button id="ente-fertig" value="fertig" class="gruen"><img data-bild="m_gut" alt=""><span>Fertig</span></button>
   </form>
 </dialog>
-<script src="werkstatt.js?v=8e6e02606c"></script>
+<script src="werkstatt.js?v=6f4611d2fe"></script>
 </body>
 </html>

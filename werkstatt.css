@@ -33,7 +33,15 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 .lauf button { flex: 1; font-size: 26px; min-height: 76px; color: #fff; }
 #start { background: #1E7D3C; }
 #stopp { background: #C62828; }
-#buehne { width: 100%; max-height: 52vh; border-radius: 14px; border: 2px solid #A9CFA3; }
+/* Außerhalb des Vollbilds ohne eigene Fläche, sonst bliebe der Startknopf beim Rollen nicht oben stehen. */
+#vorschau { display: contents; }
+#buehne { width: 100%; max-height: 52vh; border-radius: 14px; border: 2px solid #A9CFA3; cursor: pointer; touch-action: manipulation; }
+#vollbild-aus { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; background: #1F4E79; color: #fff; }
+#vollbild-aus img { width: 40px; height: 40px; }
+#vorschau:fullscreen { display: flex; flex-direction: column; background: #fff; padding: 16px; gap: 14px; }
+#vorschau:-webkit-full-screen { display: flex; flex-direction: column; background: #fff; padding: 16px; gap: 14px; }
+#vorschau:fullscreen #buehne { flex: 1 1 auto; min-height: 0; max-height: none; }
+#vorschau:-webkit-full-screen #buehne { flex: 1 1 auto; min-height: 0; max-height: none; }
 #meldung { margin: 0; padding: 10px 14px; border-radius: 10px; background: #EEF2F8; font-weight: 600; min-height: 46px; }
 #meldung:not(.fehler, .gut) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }   /* nur für Vorleseprogramme */
 #kopie { align-self: flex-start; display: flex; align-items: center; gap: 10px; font-size: 16px; }
@@ -155,4 +163,8 @@ body:not(.lesen) :is(.lauf, #piet-feld) i { display: none; }
 .blase { border-color: #7B8797; }
 .blase::before { border-color: #7B8797; }
 #mikro[aria-pressed="true"] + .blase, #mikro[aria-pressed="true"] + .blase::before { border-color: #1E7D3C; }
+#update { cursor: default; }
+#update-link { margin-top: 6px; padding: 8px 12px; background: none; border: 0; box-shadow: none; color: #1F5FBF; font: inherit; font-size: 18px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#update-link.gefunden { background: #1E7D3C; color: #fff; border-radius: 10px; text-decoration: none; }
+#update-link:disabled { opacity: .5; cursor: default; }
 #update-text.fehler { color: #8A1C10; font-weight: 600; }
