@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-bau="61a747fcebcb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="symbol-180.png">
 <link rel="manifest" href="app.json" crossorigin="use-credentials">
 <meta name="apple-mobile-web-app-title" content="Piet">
-<link rel="stylesheet" href="werkstatt.css?v=3c0b881399">
-<link rel="stylesheet" href="web.css?v=07b5536a38">
+<link rel="stylesheet" href="werkstatt.css?v=832ec147f1">
+<link rel="stylesheet" href="web.css?v=53dea1b238">
 </head>
 <body>
 <header>
@@ -47,8 +47,8 @@
     <section id="sprachleiste" aria-label="Sprachbefehle" hidden>
       <div id="sprach-ablauf">
         <button id="sprach-mikro" type="button" title="Mikrofon an oder aus" aria-pressed="false"><img data-bild="k_mikro" alt=""><span>Antippen</span></button><i aria-hidden="true">→</i>
-        <div><img data-bild="m_block" alt=""><span>Sprechen</span></div><i aria-hidden="true">→</i>
-        <div><img data-bild="piet_start" alt=""><span>Start</span></div>
+        <div id="sprach-befehl"><img data-bild="k_sprechen" alt=""><span>Befehle sagen</span></div><i aria-hidden="true">→</i>
+        <div id="sprach-los"><img data-bild="piet_start" alt=""><b>„<span class="startsatz"></span>“</b><span>sagen</span></div>
       </div>
       <div id="sprachkarten"></div>
     </section>
@@ -177,7 +177,7 @@
       <button id="mikro-frei" title="Mikrofon erlauben" hidden><img data-bild="k_mikro" alt=""><img data-bild="m_gut" alt=""><span>Mikrofon erlauben</span></button>
       <div class="sprich">
         <button id="mikro" aria-pressed="false" title="Mit der Stimme starten" ><b class="mikro-bild"><img class="an" data-bild="k_mikro" alt=""><img class="aus" data-bild="k_mikro_aus" alt=""><i class="pegel" aria-hidden="true"><b></b><b></b><b></b></i></b><span id="mikro-wort">Mikrofon aus</span></button>
-        <div class="blase"><div id="gehoert" role="status"></div><span id="satz-text"></span>
+        <div class="blase"><img id="jetzt-sagen" data-bild="k_sprechen" alt="Jetzt sagen:"><span id="satz-text"></span>
           <button id="vorlesen" title="Vorlesen" aria-label="Vorlesen" hidden><svg viewBox="0 0 24 24"><path d="M3 9.5v5h4l5 4.5v-14l-5 4.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
           <button id="stift" title="Name und Satz ändern" aria-label="Name und Satz ändern"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button>
         </div>
@@ -189,7 +189,7 @@
     </div>
   </section>
 </main>
-<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.9.3</span></nav>
+<nav class="fuss" aria-label="Für Erwachsene"><a href="eltern.html">Für Eltern</a><a href="datenschutz.html">Datenschutz</a><span class="fassung">Fassung 0.9.4</span></nav>
 <noscript>Zum Spielen muss JavaScript im Browser eingeschaltet sein.</noscript>
 <script src="betreiber.js"></script>
 <img id="zieh-bild" alt="" hidden>
@@ -222,6 +222,21 @@
     <button value="ja" class="rot"><img data-bild="k_neu" alt=""><span>Ja, neu</span></button>
   </form>
 </dialog>
+<dialog id="sprache-erklaert" class="fenster" aria-labelledby="sprache-erklaert-titel">
+  <form method="dialog">
+    <h2 id="sprache-erklaert-titel"><img data-bild="k_mikro" alt="">So hört Piet auf dich</h2>
+    <button class="zu" value="" title="Schließen" aria-label="Schließen"><img data-bild="k_zu" alt=""></button>
+  </form>
+  <div id="erklaert-bilder">
+    <button id="erklaert-1" type="button" class="gross"><span class="reihe"><b class="nr">1</b><img data-bild="k_mikro" alt=""></span>Mikrofon antippen</button>
+    <button id="erklaert-2" type="button" class="gross"><span class="reihe"><b class="nr">2</b><img data-bild="k_sprechen" alt=""><b>→</b><img data-bild="m_block" alt=""></span>Befehle sagen<small>„Geh vor“ wird ein Block</small></button>
+    <button id="erklaert-3" type="button" class="gross"><span class="reihe"><b class="nr">3</b><img data-bild="k_sprechen" alt=""><b>→</b><img data-bild="piet_vor" alt=""></span>„<b class="startsatz"></b>“<small>Jetzt macht Piet alles</small></button>
+  </div>
+  <form method="dialog" class="unten">
+    <button id="erklaert-nochmal" type="button" title="Noch einmal vorlesen" aria-label="Noch einmal vorlesen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h4l5 4.5v-14l-5 4.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button id="erklaert-fertig" value=""><img data-bild="m_gut" alt=""><span>Verstanden</span></button>
+  </form>
+</dialog>
 <dialog id="anleitung-fenster" class="fenster" aria-labelledby="anleitung-fenster-titel">
   <form method="dialog">
     <h2 id="anleitung-fenster-titel"><img data-bild="k_anleitung" alt="">Anleitung</h2>
@@ -238,7 +253,7 @@
     <li><img data-bild="piet_start" alt="">Drücke auf „Start“. Piet macht alles der Reihe nach.</li>
     <li><img data-bild="k_muell" alt="">Ein Block ist zu viel? Zieh ihn nach links zurück.</li>
     <li><img data-bild="k_beispiele" alt="">Keine Idee? Unter „Beispiele“ sind fertige Programme.</li>
-    <li id="spiel-sprache" hidden><img data-bild="k_mikro" alt=""><span>Oder sprich: Tippe auf das Mikrofon und sage zum Beispiel „Geh vor“.</span><button id="sprache-zeigen" type="button">Zeigen</button></li>
+    <li id="spiel-sprache" hidden><img data-bild="k_mikro" alt=""><span>Oder sprich: erst Befehle sagen, dann „<b class="startsatz"></b>“.</span><button id="sprache-zeigen" type="button">Zeigen</button></li>
     <li id="spiel-ente" hidden><img data-bild="k_ente" alt="">Ist eine Ente verbunden, wird der Knopf nach dem Üben blau. Damit läuft sie los.</li>
   </ol>
 </dialog>
@@ -266,6 +281,6 @@
     <button id="ente-fertig" value="fertig" class="gruen"><img data-bild="m_gut" alt=""><span>Fertig</span></button>
   </form>
 </dialog>
-<script src="werkstatt.js?v=5df77ff81f"></script>
+<script src="werkstatt.js?v=4163acf363"></script>
 </body>
 </html>

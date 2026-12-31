@@ -226,9 +226,31 @@ body.bilder .wahl span { display: none; }
 #sprach-ablauf i { font-style: normal; font-weight: 700; font-size: 20px; }
 #sprach-mikro { border: 3px solid #7B8797; border-radius: 14px; background: #E3E8EF; }
 #sprach-mikro[aria-pressed="true"] { background: #1E7D3C; border-color: #0F5326; color: #fff; }
+/* Was jetzt dran ist, leuchtet: Mikrofon, Befehle, Startsatz */
+#sprach-ablauf > div { border: 3px solid transparent; border-radius: 14px; text-align: center; }
+#sprach-ablauf .dran { background: #FFF3CC; border-color: #E0A800; }
+#sprach-mikro.dran, .blase.dran, #erklaert-bilder .dran { animation: ruf 1.4s ease-in-out infinite; }
+@keyframes ruf { 50% { box-shadow: 0 0 0 7px rgb(255 200 40 / .55); } }
+@media (prefers-reduced-motion: reduce) { #sprach-mikro.dran, .blase.dran, #erklaert-bilder .dran { animation: none !important; } }
+#sprach-los b { max-width: 108px; max-height: 2.4em; overflow: hidden; overflow-wrap: anywhere; }
+#jetzt-sagen { flex: none; width: 40px; height: 40px; }
+.blase:not(.dran) #jetzt-sagen { display: none !important; }
+.blase.dran, .blase.dran::before { background: #FFF3CC; border-color: #E0A800 !important; }
+#erklaert-bilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+#erklaert-bilder .gross { display: block; }
+#erklaert-bilder .reihe { position: relative; }
+#erklaert-bilder .reihe img { width: 76px; height: 76px; }
+#erklaert-bilder .nr { position: absolute; left: 8px; top: 8px; width: 34px; border-radius: 50%; background: #3478CF; color: #fff; font-size: 21px; line-height: 34px; }
+#erklaert-bilder .dran { border-color: #E0A800; box-shadow: 0 4px 0 #E0A800; background: #FFF3CC; }
+#sprache-erklaert .unten { margin: 20px 0 0; justify-content: center; gap: 14px; }
+#sprache-erklaert .unten button { min-height: 60px; display: flex; align-items: center; gap: 10px; }
+#sprache-erklaert svg { width: 34px; height: 34px; fill: none; stroke: #1F5FBF; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+#erklaert-fertig { background: #1E7D3C; color: #fff; font-size: 21px; }
+#erklaert-fertig img { width: 38px; height: 38px; }
 #sprachkarten { grid-auto-rows: max-content; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); align-content: start; gap: 10px; padding: 10px; }
 #sprachkarten button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border: 3px solid #C3CEDC; border-radius: 16px; background: #fff; box-shadow: 0 3px 0 #C3CEDC; font-size: 15px; font-weight: 700; line-height: 1.2; }
 #sprachkarten svg { position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; fill: none; stroke: #1F5FBF; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+#sprachkarten[inert] { opacity: .45; }
 #sprachkarten .spricht { border-color: #E0A800; box-shadow: 0 3px 0 #E0A800; background: #FFF3CC; }
 #sprachkarten .gut { border-color: #1E7D3C; box-shadow: 0 3px 0 #1E7D3C; background: #DFF3E3; }
 .karten-bild { position: relative; display: block; }
@@ -250,40 +272,27 @@ body.lesen .schmal #sprachkarten button { padding: 5px 2px; font-size: 11px; }
 .schmal #sprachkarten svg { width: 15px; height: 15px; right: 1px; top: 1px; }
 .schmal .karten-bild img { width: 42px !important; height: 42px !important; }
 .schmal .karten-bild b { left: -7px; top: -4px; padding: 0 5px; font-size: 12px; }
-/* Antwort in der Sprechblase: verstanden, oder drei Bilder zum Antippen */
-.blase:not(.antwort) #gehoert { display: none; }
-.blase.antwort > :not(#gehoert) { display: none; }
-#gehoert { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 6px; padding-right: 8px; text-align: center; }
-.verstanden { font-size: 16px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
-.bilder-reihe { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.bilder-reihe img { width: 44px; height: 44px; }
-body.lesen #piet-feld .bilder-reihe img { display: block; }
-.fragezeichen { font-size: 34px; line-height: 1; color: #C62828; }
-.auswahl { display: flex; gap: 8px; }
-.blase .auswahl button { width: 60px; padding: 3px; border: 2px solid #C3CEDC; border-radius: 12px; background: #fff; box-shadow: 0 3px 0 #C3CEDC; }
-.blase .auswahl button span { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; }
-.blase .auswahl .karten-bild img { width: 50px !important; height: 50px !important; }
-.blase .auswahl .karten-bild b { left: -4px; }
 #spiel-schritte li button { margin-left: auto; background: #3478CF; color: #fff; }
 .piet-neu { animation: neu 1.8s ease-out; }
 @keyframes neu { 0%, 60% { stroke: #FFBF00; stroke-width: 7px; } 100% { stroke-width: 1px; } }
-/* Handy: Die Antwort besteht nur aus Bildern, damit nichts verrutscht */
-@media (max-width: 700px), (max-height: 500px) {
-  .verstanden { display: none; }
-  #gehoert { gap: 0; padding: 2px 4px 2px 0; }
-  .bilder-reihe { flex-wrap: nowrap; gap: 2px; width: 100%; }
-  .bilder .bilder-reihe img, .bilder-reihe img { flex: 0 1 30px; min-width: 0; width: 30px !important; height: 30px !important; margin: 0 !important; object-fit: contain; }
-  .fragezeichen { display: none; }
-  .auswahl { gap: 4px; }
-  .blase .auswahl button { width: 44px; min-height: 44px; padding: 1px; }
-  .blase .auswahl .karten-bild img { width: 38px !important; height: 38px !important; }
-  .blase .auswahl .karten-bild b { padding: 0 4px; font-size: 12px; }
-}
 @media (max-height: 500px) and (orientation: landscape) {
   /* Quer ist für die Leiste kein Platz, nur der Umschalter bleibt, oben über der Blockfläche */
   main #leiste { display: block; grid-area: flaeche; justify-self: end; align-self: start; z-index: 76; padding: 4px 6px; border: 0; background: none; }
   main #leiste .wahl:not(#legeart) { display: none; }
-  main #piet-feld:has(.antwort) { grid-column: 1 / 3; z-index: 3; background: #fff; }
   main #legeart { background: #fff; }
   main #legeart span { display: none; }
 }
+/* Kleine Fenster: die drei Bilder als Zeilen */
+@media (max-width: 700px) { #erklaert-bilder { grid-template-columns: 100%; gap: 10px; } }
+@media (max-width: 700px), (max-height: 500px) {
+  #sprache-erklaert { padding: 12px; }
+  #sprache-erklaert form { margin-bottom: 8px; }
+  #sprache-erklaert h2 { font-size: 20px; }
+  #sprache-erklaert .unten { margin: 10px 0 0; }
+  #erklaert-bilder .gross { padding: 8px; font-size: 17px; }
+  #erklaert-bilder .gross small { font-size: 14px; }
+  #erklaert-bilder .reihe { height: 72px; margin-bottom: 6px; }
+  #erklaert-bilder .reihe img { width: 52px; height: 52px; }
+  #jetzt-sagen { width: 28px; height: 28px; }
+}
+@media (max-height: 500px) and (orientation: landscape) { #erklaert-bilder { grid-template-columns: repeat(3, 1fr); gap: 8px; } #jetzt-sagen { display: none !important; } }

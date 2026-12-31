@@ -266,3 +266,14 @@ body #verlassen-fenster p b { font-size: 21px; }
   .blase .auswahl button { width: 40px; }
   .blase .auswahl .karten-bild img { width: 34px !important; }
 }
+
+/* Schmales Handy: Beide Umschalter und die zwei Pfeile passen nebeneinander, nichts verdeckt „Lesen“ */
+@media (max-width: 700px) and (orientation: portrait) {
+  #leiste { padding-right: 88px; gap: 6px; }
+  #leiste .wahl { flex: 0 1 auto; min-width: 0; }
+  #leiste .wahl button { min-width: 0; padding: 2px clamp(3px, 1.6vw, 12px); }
+  #leiste .wahl img { width: clamp(20px, 6.4vw, 28px); height: clamp(20px, 6.4vw, 28px); }
+}
+.fuss .fassung { cursor: pointer; }
+#protokoll pre { max-height: 50dvh; overflow: auto; margin: 0 0 12px; padding: 8px; background: #EEF2F8; font-size: 12px; white-space: pre-wrap; }
+#protokoll button { margin-right: 10px; }
