@@ -102,6 +102,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template: 'leiste rechts' aut
 #piet-meldung.fehler { background: #FDE7E3; color: #8A1C10; padding: 10px 14px; border-radius: 10px; }
 #piet-meldung:not(.da) { display: none !important; }
 #kamera { margin: 0; }
+body:has(#kamera:not([hidden])) #kasten { display: none; }      /* Kamerabild und Welt brauchen den Platz, gestellt wird beim Laufen der Ente nichts */
 #kamera img { display: block; width: 100%; border-radius: 10px; background: #1E2A3A; }
 #kamera figcaption { margin-top: 4px; font-size: 14px; color: #4A586C; }
 dialog { border: 0; border-radius: 14px; padding: 22px; max-width: 400px; font-size: 18px; }
@@ -215,3 +216,74 @@ body:not(.lesen) :is(.lauf, #piet-feld) i { display: none; }
 #update-link.gefunden { background: #1E7D3C; color: #fff; border-radius: 10px; text-decoration: none; }
 #update-link:disabled { opacity: .5; cursor: default; }
 #update-text.fehler { color: #8A1C10; font-weight: 600; }
+/* Blöcke oder Sprache: links steht immer nur eins von beiden */
+#leiste { gap: 6px 14px; flex-wrap: wrap; }
+body.bilder .wahl span { display: none; }
+#sprachleiste { position: absolute; inset: 0 auto 0 0; z-index: 75; display: flex; flex-direction: column; background: #EEF2F8; border-right: 1px solid #D5DCE6; }
+#sprach-ablauf { display: flex; justify-content: space-between; align-items: center; flex: none; gap: 2px; padding: 8px 10px; background: #fff; border-bottom: 1px solid #D5DCE6; }
+#sprach-ablauf > :is(div, button) { display: grid; justify-items: center; gap: 2px; padding: 4px 6px; font-size: 13px; font-weight: 600; line-height: 1.2; }
+#sprach-ablauf img { width: 44px; height: 44px; }
+#sprach-ablauf i { font-style: normal; font-weight: 700; font-size: 20px; }
+#sprach-mikro { border: 3px solid #7B8797; border-radius: 14px; background: #E3E8EF; }
+#sprach-mikro[aria-pressed="true"] { background: #1E7D3C; border-color: #0F5326; color: #fff; }
+#sprachkarten { grid-auto-rows: max-content; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); align-content: start; gap: 10px; padding: 10px; }
+#sprachkarten button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border: 3px solid #C3CEDC; border-radius: 16px; background: #fff; box-shadow: 0 3px 0 #C3CEDC; font-size: 15px; font-weight: 700; line-height: 1.2; }
+#sprachkarten svg { position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; fill: none; stroke: #1F5FBF; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+#sprachkarten .spricht { border-color: #E0A800; box-shadow: 0 3px 0 #E0A800; background: #FFF3CC; }
+#sprachkarten .gut { border-color: #1E7D3C; box-shadow: 0 3px 0 #1E7D3C; background: #DFF3E3; }
+.karten-bild { position: relative; display: block; }
+.karten-bild img { display: block; width: 62px !important; height: 62px !important; margin: 0 !important; }
+.karten-bild b { position: absolute; left: -14px; top: -4px; padding: 1px 7px; border-radius: 11px; background: #3478CF; color: #fff; font-size: 15px; line-height: 1.4; }
+body.bilder .karten-satz, body.bilder #sprach-ablauf span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body.lesen #sprachkarten .karten-bild { display: none; }
+body.lesen #sprachkarten button { min-height: 64px; justify-content: center; padding-right: 26px; font-size: 17px; }
+/* Ausgeblendete Palette und Handy: nur eine Spalte Bilder */
+.schmal #sprach-ablauf > :not(button) { display: none; }
+.schmal #sprach-ablauf { justify-content: center; padding: 6px 2px; }
+.schmal #sprach-ablauf button { padding: 2px; }
+.schmal #sprach-ablauf :is(img) { width: 36px; height: 36px; }
+.schmal #sprach-ablauf span { display: none; }
+.schmal #sprachkarten { grid-template-columns: 100%; gap: 8px; padding: 6px 4px; }
+.schmal #sprachkarten button { padding: 5px 2px; border-width: 2px; font-size: 11px; overflow-wrap: anywhere; }
+body:not(.lesen) .schmal .karten-satz { display: none; }
+body.lesen .schmal #sprachkarten button { padding: 5px 2px; font-size: 11px; }
+.schmal #sprachkarten svg { width: 15px; height: 15px; right: 1px; top: 1px; }
+.schmal .karten-bild img { width: 42px !important; height: 42px !important; }
+.schmal .karten-bild b { left: -7px; top: -4px; padding: 0 5px; font-size: 12px; }
+/* Antwort in der Sprechblase: verstanden, oder drei Bilder zum Antippen */
+.blase:not(.antwort) #gehoert { display: none; }
+.blase.antwort > :not(#gehoert) { display: none; }
+#gehoert { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 6px; padding-right: 8px; text-align: center; }
+.verstanden { font-size: 16px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.bilder-reihe { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.bilder-reihe img { width: 44px; height: 44px; }
+body.lesen #piet-feld .bilder-reihe img { display: block; }
+.fragezeichen { font-size: 34px; line-height: 1; color: #C62828; }
+.auswahl { display: flex; gap: 8px; }
+.blase .auswahl button { width: 60px; padding: 3px; border: 2px solid #C3CEDC; border-radius: 12px; background: #fff; box-shadow: 0 3px 0 #C3CEDC; }
+.blase .auswahl button span { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; }
+.blase .auswahl .karten-bild img { width: 50px !important; height: 50px !important; }
+.blase .auswahl .karten-bild b { left: -4px; }
+#spiel-schritte li button { margin-left: auto; background: #3478CF; color: #fff; }
+.piet-neu { animation: neu 1.8s ease-out; }
+@keyframes neu { 0%, 60% { stroke: #FFBF00; stroke-width: 7px; } 100% { stroke-width: 1px; } }
+/* Handy: Die Antwort besteht nur aus Bildern, damit nichts verrutscht */
+@media (max-width: 700px), (max-height: 500px) {
+  .verstanden { display: none; }
+  #gehoert { gap: 0; padding: 2px 4px 2px 0; }
+  .bilder-reihe { flex-wrap: nowrap; gap: 2px; width: 100%; }
+  .bilder .bilder-reihe img, .bilder-reihe img { flex: 0 1 30px; min-width: 0; width: 30px !important; height: 30px !important; margin: 0 !important; object-fit: contain; }
+  .fragezeichen { display: none; }
+  .auswahl { gap: 4px; }
+  .blase .auswahl button { width: 44px; min-height: 44px; padding: 1px; }
+  .blase .auswahl .karten-bild img { width: 38px !important; height: 38px !important; }
+  .blase .auswahl .karten-bild b { padding: 0 4px; font-size: 12px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Quer ist für die Leiste kein Platz, nur der Umschalter bleibt, oben über der Blockfläche */
+  main #leiste { display: block; grid-area: flaeche; justify-self: end; align-self: start; z-index: 76; padding: 4px 6px; border: 0; background: none; }
+  main #leiste .wahl:not(#legeart) { display: none; }
+  main #piet-feld:has(.antwort) { grid-column: 1 / 3; z-index: 3; background: #fff; }
+  main #legeart { background: #fff; }
+  main #legeart span { display: none; }
+}

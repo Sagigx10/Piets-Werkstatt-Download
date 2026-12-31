@@ -64,6 +64,8 @@ body .schritte-fenster p { margin: 14px 0 0; font-size: 15px; line-height: 1.4; 
 #vorschau:is(:fullscreen, :-webkit-full-screen) #regal { position: static !important; width: auto !important; }
 .klappt #vorschau:is(:fullscreen, :-webkit-full-screen) #regal { grid-template-columns: repeat(4, 1fr); box-shadow: none; }
 @media (max-height: 500px) and (orientation: landscape) { body #welten { grid-template-columns: repeat(4, 1fr); } #welten .karte { font-size: 15px; } }
+#vorlesen.spricht { border-radius: 10px; background: #FFD84A; }
+#vorlesen.geht-nicht { display: none; }
 /* Schmales Fenster am Rechner: Ente bleibt neben den Blöcken */
 @media (min-width: 701px) and (max-width: 860px) and (orientation: landscape) {
   main { grid-template: 'leiste rechts' auto 'flaeche rechts' minmax(0, 1fr) / minmax(0, 1fr) 270px; }
@@ -255,4 +257,12 @@ body #verlassen-fenster p b { font-size: 21px; }
   #vorschau:is(:fullscreen, :-webkit-full-screen) #regal { grid-auto-rows: 44px; gap: 4px; padding: 4px; }
   #vorschau:is(:fullscreen, :-webkit-full-screen) #regal img { height: 38px; }
   #vorschau:is(:fullscreen, :-webkit-full-screen) #vollbild-aus { grid-area: aus; font-size: 17px; }
+}
+/* Handy quer: Die drei Bilder der Rückfrage passen in die schmale Sprechblase */
+@media (max-height: 500px) and (orientation: landscape) {
+  .blase.antwort { padding-left: 4px; padding-right: 4px; }
+  .blase.antwort #gehoert { padding-left: 0; padding-right: 0; }
+  .blase .auswahl { gap: 2px; }
+  .blase .auswahl button { width: 40px; }
+  .blase .auswahl .karten-bild img { width: 34px !important; }
 }
