@@ -18,3 +18,4 @@ li { margin-bottom: 8px; }
 .offen { background: #FFF3CC; border-left: 6px solid #E0A800; padding: 14px 18px; margin: 0 0 20px; }
 .fuss { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 48px; padding-top: 16px; border-top: 1px solid #D5DCE6; font-size: 16px; }
 @media (max-width: 500px) { body { font-size: 17px; } h1 { font-size: 27px; } h2 { font-size: 21px; } .kopf b { font-size: 17px; } }
+.fuss .fassung { order: 1; color: #55627A; }
