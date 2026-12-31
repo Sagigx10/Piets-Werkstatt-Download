@@ -23,6 +23,7 @@ body .schritte-fenster p { margin: 14px 0 0; font-size: 15px; line-height: 1.4; 
 
 #sprache-stand { width: 100%; height: 22px; margin-top: 16px; accent-color: #1E7D3C; }
 #sprache-los { margin-top: 12px; width: 100%; font-size: 20px; }
+#sprache-ohne { margin-top: 10px; width: 100%; min-height: 48px; border: 2px solid #1E2A3A; border-radius: 12px; background: #fff; color: #1E2A3A; font: inherit; font-size: 17px; font-weight: 600; }
 /* Sprachstart */
 #mikro-frei, #einrichten { display: none !important; }      /* gehören zum Programm */
 #mikro[aria-busy="true"] { background: #FFF3CC; border-color: #E0A800; box-shadow: 0 5px 0 #E0A800; }
