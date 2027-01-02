@@ -286,3 +286,6 @@ body #verlassen-fenster p b { font-size: 21px; }
 .vollflaeche #zieh-bild { z-index: 90001; }
 #vorschau.voll { --oben: env(safe-area-inset-top); position: fixed; inset: 0; z-index: 1000; box-sizing: border-box; padding: calc(var(--oben) + 12px) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: linear-gradient(#1F4E79 0 0) top / 100% var(--oben) no-repeat, #fff; }
 @supports (-webkit-touch-callout: none) { @media (display-mode: standalone) and (min-height: 501px) { #vorschau.voll { --oben: calc(env(safe-area-inset-top) + 36px); } } }
+
+.fuss { flex-wrap: wrap; row-gap: 0; }
+@media (max-width: 520px) { .fuss { column-gap: 6px; padding-inline: 4px; font-size: 13px; } .fuss a { padding-inline: 2px; } }
